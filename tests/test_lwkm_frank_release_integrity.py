@@ -10,7 +10,7 @@ class ReleaseRegistryTest(unittest.TestCase):
         meta=json.loads((root/"config/production/frank_original_producers_sha256_v01.json").read_text())
         self.assertEqual(len(meta["files"]),12)
         self.assertEqual(set(meta["files"]),set(PRODUCERS)|set(SHARED))
-        self.assertTrue(all(len(d)==64 and set(d)<set("0123456789abcdef") for d in meta["files"].values()))
+        self.assertTrue(all(len(d)==64 and set(d)<=set("0123456789abcdef") for d in meta["files"].values()))
 
     def test_missing_files_fail_closed(self):
         root=Path(__file__).resolve().parents[1]

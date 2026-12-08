@@ -1,0 +1,10 @@
+Frank upstream regressietest na integratie van de drie oorspronkelijke bronbindingsconfiguraties.
+De SHA-256-formaattest staat nu ook geldige hashes toe waarin alle zestien hexadecimale tekens voorkomen. Verwachte hashes zijn ongewijzigd.
+
+...................................s.....................................................................
+----------------------------------------------------------------------
+Ran 105 tests in 4.368s
+
+OK (skipped=1)
+MODFLOW_REFERENCE_PRESENT: /tmp/tmp91fdgugm/old/frank_export_modflow_bruto_v07/MF_SVAT_BRUTO_16_1991_2020.csv
+MODFLOW_STAGE_DIFFERENCES_FOUND /tmp/tmp4h8t8anq/new/COMPARE_MODFLOW_REFERENCE_V03.json
