@@ -1,0 +1,207 @@
+FRANK LWKM/HRU V07.1: REKENREGELS EN HERKOMST
+Versie 07.1, 23 november 2026
+
+PROJECTEIGENAARCORRECTIE OP V07
+
+Er zijn zeven bekende cellen met een opgegeven SVAT-oppervlak groter
+dan 62500 m2. De eigenaar heeft bevestigd dat dit geen stopvoorwaarde
+mag zijn. V07.1 verwerkt ieder positief, eindig bronoppervlak ongewijzigd.
+Er wordt niet begrensd op 62500 m2, niets uitgesloten en niet geëist dat
+er precies zeven overschrijdingen in de geselecteerde tabel voorkomen.
+IDs en oppervlakken worden informatief geregistreerd in manifest en
+controle/SVAT_OPPERVLAK_BOVEN_62500.csv. Deze registratie wijzigt de
+Flevolandindicator niet. Zowel de mm/j-conversie als de HRU-weging gebruikt
+de werkelijk opgegeven SVAT-oppervlakte, ook wanneer die groter is.
+De 62500 m2 van de fysieke MODFLOW-gridcel en kwelklasse blijven behouden.
+
+1. OPDRACHT EN POPULATIE
+
+Gebruik de bestaande ongecorrigeerde v06-CSV voor 1991-2020 en maak
+vier tabellen: LWKM-SVATs, dezelfde met Flevolandcorrectie, en beide
+samengevat per bestaande HRU. De 49 kolomnamen en de komma als
+scheidingsteken worden behouden.
+
+De vaste membership komt uit de gereproduceerde HRU10242-referentie.
+Alle 427656 leden blijven geselecteerd, ook eerder geflagde targets.
+Er wordt niet opnieuw gefilterd op is_valid_for_hru_cluster_building.
+Geen donorvervanging en geen herclustering worden uitgevoerd.
+Voor elke geselecteerde rij blijven SVAT-ID, locatie en huidig
+MetaSWAP-oppervlak van het oorspronkelijke target leidend.
+
+De echte meegeleverde bestanden zijn gecontroleerd op:
+427656 unieke IDs, 427656 unieke XY-celcentra, 10242 HRUs,
+gelijke N per HRU, en een representant die lid is van de eigen HRU.
+Deze controles worden bij laden opnieuw uitgevoerd.
+
+De oude oppervlaktesom is 25511141709 m2. Zij wordt alleen vergeleken
+met de actuele tabel. De actuele v06-oppervlakken bepalen alle nieuwe
+wegingen; verschillen worden geregistreerd, niet teruggezet.
+
+2. DAGELIJKSE CORRECTIE
+
+De drie bronreeksen zijn bestaande laag-1-IDFs over 10958 kalenderdagen:
+modflow/bdgflf/bdgflf_YYYYMMDD000000_l1.IDF
+modflow/bdgflf/diepe_slootkwel_gecorrigeerd/bdgflf_YYYYMMDD000000_l1.IDF
+modflow/bdgriv/bdgriv_sys1_YYYYMMDD000000_l1.IDF
+
+Bronconventie: FLF positief is kwel/toevoer aan laag 1; RIV1 positief
+is infiltratie naar laag 1, negatief is ontwatering. Eenheid is m3 per
+volledige MODFLOW-cel per dag. Celoppervlak is 62500 m2.
+
+Per dag:
+delta_flf = flf_corr - flf_orig
+riv1_corr = riv1_orig - delta_flf
+Controle: delta_flf + delta_riv1 = 0.
+
+Voor elke richting wordt DAGELIJKS gesplitst en daarna gesommeerd:
+kwel = max(flf, 0)
+wegzijging = max(-flf, 0)
+infiltratie_RIV1 = max(riv1, 0)
+ontwatering_RIV1 = max(-riv1, 0)
+
+Een omslag van ontwatering naar infiltratie blijft dus bestaan.
+Een langjarig nettototaal wordt niet achteraf als bruto historie
+gesplitst. Het gaat om een afgesproken boekhoudkundige weergave,
+niet om een nieuwe MODFLOW- of MetaSWAP-berekening.
+
+Origineel en gecorrigeerd FLF moeten alle geselecteerde cellen dekken.
+Ontbrekende dagbestanden, ongeldige geometrie en FLF-NoData stoppen de
+berekening. RIV1 buiten het package-raster en expliciete package-NoData
+zijn nul, zoals in de bestaande MODFLOW-producent. Onverwachte NaN of
+oneindige waarden zijn fouten, geen vervanging door nul.
+
+De opnieuw gelezen originele FLF- en RIV1-brutovolumes moeten passen
+bij de oorspronkelijke Frank-audit. De vergelijking gebruikt
+rtol=2e-9 en atol=1e-5 m3 over 30 jaar. De audit zelf bevat f64-sommen
+van f32-IDFs, als tekst afgerond op 12 significante cijfers.
+
+3. DOORWERKING NAAR DE FRANK-KOLOMMEN
+
+Een cumulatief volume V in m3 over 30 jaar wordt op de huidige
+SVAT-oppervlakte A omgerekend met:
+q_mm_jaar_svat = 1000 * V / (30 * A).
+
+De gecorrigeerde versie past aan:
+Kwel, Wegzijging, Netto kwel/wegzijging, Fldrou1, Fldrin1,
+Ontwatering, Infiltratie, Kwelklasse4 en de correctie-indicator.
+
+Fldrou1 bevat RIV1 + RIV4; alleen de RIV1-bijdrage verandert.
+Fldrin1 bevat RIV1 + RIV4; alleen de RIV1-bijdrage verandert.
+De andere drainage- en infiltratiesystemen komen uit v06.
+
+De indicator is 1 als op ten minste een dag de FLF-correctie werkelijk
+verschilt van origineel. Dit wordt vóór uitvoerafronding bepaald.
+Tegengestelde dagverschillen kunnen in een langjarig totaal opheffen;
+de indicator blijft dan terecht 1. Ligging binnen Flevoland alleen
+is geen criterium voor een 1.
+
+QModF, MetaSWAP-berging, MetaSWAP-balansdiagnose en de grondwater-
+kengetallen veranderen niet door deze boekhoudkundige naverwerking.
+Het bestaande overall saldo blijft gelijk omdat de FLF- en RIV1-
+nettoveranderingen elkaar compenseren. Dit bewijst geen volledige
+fysische waterbalanssluiting; de oorspronkelijke balansvelden blijven
+de bestaande diagnostische grootheden.
+
+Kwelklasse4 gebruikt de getekende nettoflux op het VOLLEDIGE celvlak:
+q_mm_dag = 1000 * (kwel_m3_30j - wegzijging_m3_30j) / (62500 * 10958)
+klasse 1: q <= -0.25
+klasse 2: -0.25 < q < 0.25
+klasse 3: 0.25 <= q <= 0.75
+klasse 4: q > 0.75
+
+De ruwe SVAT-tabel bewaart de bestaande klasse. Eventuele verschillen
+met de herlezen ruwe FLF worden als controlegetal vastgelegd. De
+gecorrigeerde klasse wordt op daadwerkelijk gewijzigde SVATs opnieuw
+afgeleid uit de gecorrigeerde dagelijkse bruto-componenten.
+
+4. HRU-SAMENVATTING
+
+Dezelfde bestaande HRU-membership geldt voor beide varianten.
+Voor een continue SVAT-waarde x:
+x_HRU = som(A_svat * x_svat) / som(A_svat).
+N is het aantal leden; A_HRU is de som van hun actuele oppervlakken.
+De indicator is de logische OF van de ledenindicatoren.
+
+Omdat iedere geselecteerde SVAT een unieke MODFLOW-cel heeft,
+reconstrueert gewogen middelen van MF-mm/j de som van de geselecteerde
+volledige celvolumes gedeeld door de gezamenlijke MetaSWAP-oppervlakte.
+Dit verdeelt geen celvolume naar fysische SVAT-deelgebieden. Het
+dekkingsverschil tussen volledig MF-celvlak en MetaSWAP-oppervlak
+blijft bestaan en is expliciet vermeld in het manifest.
+
+GLG/GHG/P5/P95 worden eveneens als SVAT-kengetallen gewogen.
+Een gewogen gemiddelde van SVAT-P5 is in het algemeen niet het P5
+van een eerst gemiddeld gemaakte HRU-tijdreeks. Het pakket claimt
+die tweede statistiek niet. GG = (GHG+GLG)/2; dynamiek = GLG-GHG.
+
+Categorieën worden nooit numeriek gemiddeld:
+- LU2, LU4, grondsoort2/4, PAWN21, Bodem370 en Gt komen uit het
+  bestaande HRU-schema.
+- Landuse LHM22 en ANIMO-tekst komen uit de huidige v06-rij van de
+  bestaande representatieve SVAT.
+- Bodem79 wordt eenduidig opgezocht bij de officiële HRU-Bodem370
+  via de relatie in de huidige v06-tabel. Dit voorkomt het mengen
+  van de modale HRU-bodem met een andere representantbodem.
+- Kwelklasse4 bevat alle actuele ledenklassen, gescheiden met |.
+  Er wordt geen nieuwe modale klasse gekozen.
+- Gebiednummer bevat de unieke oorspronkelijke Frank-gebiednummers
+  met |. De Work B-velden LDGB/LDGBclus vervangen die indeling niet.
+
+Ontbreekt een numerieke bijdrage, dan blijft het betreffende HRU-veld
+leeg en wordt de dekking geregistreerd. Ontbrekende data tellen nooit
+als nul. Categorieherkomst, gemengde categorieën en onvolledige regio-
+dekking staan in de controlebestanden.
+
+5. HERSTART EN PUBLICATIE
+
+Geen SQLite, dbm of memmap wordt gebruikt. Alle IDFs worden met
+expliciet gesloten bestandsobjecten gelezen. De complete vier tabellen
+worden eerst samen in een eigen tussenmap geschreven en gecontroleerd.
+Pas daarna krijgt de map haar definitieve naam.
+
+De dagelijkse correctie heeft checkpoints per volledig kalenderjaar.
+Een checkpoint bindt aan de selectie, enginecode, bronpaden, grootte,
+wijzigingstijd en IDF-headerhash. De volledige SHA256 van elk gelezen
+IDF wordt tijdens de berekening vastgelegd in de jaarreceipt.
+
+Bij hergebruik worden bronmetadata/header en de checkpointinhoud
+opnieuw gecontroleerd. De volledige dagbestanden worden dan niet
+opnieuw gehasht. Een externe wijziging die zowel bestandsgrootte als
+mtime en header intact houdt, wordt bij dit snelle hergebruik dus
+niet opgespoord. Verplaats of verwijder bij een bewust gewijzigde
+bronreeks het bijbehorende v07-jaarcheckpoint of kies een nieuwe
+--cache-map; die dagbronnen worden dan volledig opnieuw gelezen.
+
+Een gewijzigde tabel of dagelijkse bronidentiteit kan niet ongemerkt
+een bestaande eindmap hergebruiken. De einduitvoer bevat bron- en
+uitvoerhashes. Een ongewijzigde herstart controleert de vier CSVs
+zonder ze opnieuw te schrijven. Bestaande afwijkende eindtabellen
+worden niet overschreven.
+
+6. BRONREGISTER
+
+Alle meegeleverde datahashes en de originele bestandsidentiteiten
+staan in data/SOURCES.json. De oorspronkelijke membership en het
+HRU-schema matchen exact de hashes van de Work B-referentie.
+
+Repository: abhedwig-cell/LWKM
+Gebruikte bronreferentie:
+b06e8d576f1ced10eece35c792165b656b0a8213
+
+Primaire documenten en broncode:
+docs/production/WORK_B_20261019.md
+docs/production/FRANK_FLEVOLAND_RIV1_BOOKKEEPING_DECISION_20261106.md
+docs/production/FRANK_DAILY_FLEVO_RIV1_FINAL_SVAT_SERVER_V01_20261106.md
+tools/lwkm_frank/legacy/build_modflow_svat.py
+tools/lwkm_frank/legacy/maak_svat_basis.py
+tools/export_hru_interfaces.py
+
+De latere afspraak om de twee dagelijkse FLF-reeksen te gebruiken
+is leidend boven de oudere reconstructie uit jaarlijkse kwelrasters.
+De oudere jaarlijkse relatie wordt niet naar verzonnen dagwaarden
+verdeeld.
+
+De werkelijke LHM/NHI-dagbestanden en de volledige v06-eindtabel
+zijn hier niet uitgevoerd. Lokale controles gebruiken de echte
+membership plus synthetische numerieke fixtures. De testresultaten
+in het pakket noemen dat onderscheid expliciet.

@@ -1,0 +1,21 @@
+test_actual_grid_not_hardcoded (__main__.Test.test_actual_grid_not_hardcoded) ... ok
+test_area (__main__.Test.test_area) ... ok
+test_cache (__main__.Test.test_cache) ... ok
+test_catalog (__main__.Test.test_catalog) ... ok
+test_comparison (__main__.Test.test_comparison) ... ok
+test_config (__main__.Test.test_config) ... ok
+test_double_comment_footer (__main__.Test.test_double_comment_footer) ... ok
+test_dxc_mozart_and_actual_map (__main__.Test.test_dxc_mozart_and_actual_map) ... ok
+test_dxc_truncation_or_extra_record (__main__.Test.test_dxc_truncation_or_extra_record) ... ok
+test_layers (__main__.Test.test_layers) ... ok
+test_mosaic_no_double_count_and_conflict (__main__.Test.test_mosaic_no_double_count_and_conflict) ... ok
+test_mosaic_requires_all_parts (__main__.Test.test_mosaic_requires_all_parts) ... ok
+test_native_comment_footer (__main__.Test.test_native_comment_footer) ... ok
+test_reference_deeper_flux_and_source_rule (__main__.Test.test_reference_deeper_flux_and_source_rule) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.348s
+
+OK
+
+Actual Windows partition data not available locally. Source: IMODFLOW imod_idf_lib.f90 IDFWRITE/IDFWRITECOMMENT (stream mode).

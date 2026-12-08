@@ -1,0 +1,141 @@
+LWKM FRANK: LWKM-SELECTIE, FLEVOLAND EN HRU, V07.1
+23 november 2026
+
+HERSTEL IN V07.1
+
+De bekende SVAT-oppervlakken groter dan 62500 m2 worden verwerkt met
+hun werkelijk opgegeven oppervlakte. Er wordt niets afgekapt en geen
+SVAT uitgesloten. Dit is een informatieve registratie, geen stopvoorwaarde.
+Het aantal wordt gemeld in het manifest en LEES_RESULTAAT.txt; de IDs,
+oppervlakken en verschillen staan in controle/SVAT_OPPERVLAK_BOVEN_62500.csv.
+De echte MODFLOW-celgrootte en de kwelklasseberekening blijven 62500 m2.
+De bestaande jaarcache en v06-tabel kunnen worden gebruikt.
+
+STARTEN
+
+1. Pak deze volledige ZIP uit onder:
+   G:\Projecten\2025\Release_LHM433\modelruns\runs_LWKM\LWKM_tools
+
+2. Open een cmd-venster in de map waarin START_FRANK_LWKM_HRU.cmd staat.
+   Een extra mapniveau door het uitpakken maakt niet uit.
+
+3. Voer uit:
+
+   START_FRANK_LWKM_HRU
+
+Er zijn geen verplichte argumenten. De koppeling van de 427656 LWKM-SVATs
+naar 10242 bestaande HRUs is meegeleverd in de map data.
+Dezelfde Deltaforge Python met NumPy wordt gebruikt als in v06:
+E:\tools\deltaforge\deltaforge_4\python.exe
+
+De v06-tabel wordt gelezen. GLG, GHG en de echte decadepercentielen worden
+hergebruikt. Er worden geen MODFLOW-heads ingelezen.
+
+VIER NIEUWE TABELLEN
+
+De bestanden komen standaard onder:
+G:\Projecten\2025\Release_LHM433\modelruns\runs_LWKM\LWKM_run_resultaten_totaal\frank_export_eindtabel\svat_lwkm_hru_v07
+
+FRANK_SVAT_LWKM_1991_2020.csv
+  Exacte LWKM-selectie uit v06; voorlaatste kolom 0.
+
+FRANK_SVAT_LWKM_FLEVOLAND_1991_2020.csv
+  Dezelfde SVATs met dagelijkse FLF/Flevoland- en RIV1-boekhouding.
+  Voorlaatste kolom 1 bij een toegepaste wijziging, anders 0.
+
+FRANK_HRU_LWKM_1991_2020.csv
+  Oppervlaktegewogen samenvattingen per bestaande HRU, zonder correctie.
+
+FRANK_HRU_LWKM_FLEVOLAND_1991_2020.csv
+  Dezelfde HRUs, na correctie. Indicator 1 als minstens een lid is gewijzigd.
+
+De vier tabellen hebben dezelfde 49 kolommen als v06.
+Scheidingsteken: KOMMA. Decimaalteken: PUNT. Codering: UTF-8.
+Open zo nodig in Excel via Gegevens > Van tekst/CSV en kies komma als
+scheidingsteken. De Nederlandse Excel-instelling kan bij dubbelklikken
+anders een verkeerde scheiding verwachten; het bestand zelf blijft CSV
+met komma's. Binnen een HRU-veld scheidt | meerdere gebiednummers of
+actuele kwelklassen. Die | is geen CSV-scheidingsteken.
+
+EERSTE UITVOERING EN HERVATTEN
+
+De eerste uitvoering leest over 1991-2020 alle 10958 dagen van drie
+fluxreeksen: oorspronkelijk FLF, gecorrigeerd FLF en oorspronkelijk RIV1.
+Dit is een omvangrijke leesbewerking op de server. De voortgang wordt
+per jaar bij de broncontrole en per 30 dagen bij de berekening getoond.
+
+Voltooide jaarresultaten worden opgeslagen onder:
+LWKM_run_resultaten_totaal\frank_export_flevoland_daily_v07
+
+Bij opnieuw starten worden geschikte jaarresultaten gecontroleerd en
+hergebruikt. Als een later jaar of de tabelproductie stopt, blijven de
+eerder voltooide jaren beschikbaar. Een onvolledig of beschadigd
+jaarresultaat wordt opnieuw berekend.
+
+Als de vier eindtabellen al compleet bestaan en bij dezelfde bronnen
+horen, controleert het pakket de bestanden en meldt opnieuw KLAAR.
+Afwijkende bestaande eindtabellen worden niet overschreven. Geef voor
+bewust gewijzigde invoer met --out een nieuwe uitvoermap op.
+
+ALLEEN CONTROLEREN
+
+   CONTROLEER_BRONNEN
+
+Dit controleert de v06-tabel, oorspronkelijke fluxaudit, selectie,
+HRU-schema en de aanwezigheid/geometrie van de dagbestanden. Het maakt
+nog geen vier eindtabellen. De dagwaarden zelf worden tijdens de echte
+berekening gecontroleerd en met de oorspronkelijke audit vergeleken.
+
+BENODIGDE BESTAANDE BRONNEN
+
+Alle onderstaande paden liggen onder LWKM_run_resultaten_totaal:
+
+frank_export_eindtabel\svat_frank_exact_v06\FRANK_SVAT_EXACT_1991_2020.csv
+frank_export_eindtabel\svat_basis_ongecorrigeerd_v01\FRANK_SVAT_BASIS_CONTROLE_1991_2020.csv
+modflow\bdgflf
+modflow\bdgflf\diepe_slootkwel_gecorrigeerd
+modflow\bdgriv
+
+Dagbestandsnamen eindigen op _l1.IDF. Zowel YYYYMMDD als
+YYYYMMDD000000 wordt geaccepteerd. Twee bestanden voor dezelfde dag
+en variabele zijn een fout. Bestaande oudere tabel- en correctiemappen
+worden niet verwijderd of gebruikt als onbewezen vervangende bron.
+
+Bij een afwijkende resultatenmap kun je bijvoorbeeld uitvoeren:
+
+   START_FRANK_LWKM_HRU --root "G:\ander\LWKM_run_resultaten_totaal"
+
+Optioneel zijn --base, --audit, --out en --cache beschikbaar, elk gevolgd
+door het volledige pad tussen aanhalingstekens.
+
+BETEKENIS VAN DE HRU-TABELLEN
+
+N is het aantal leden. Oppervlak is de som van de actuele v06-SVAT-
+oppervlakken. De numerieke kengetallen worden met dit oppervlak gewogen.
+Dit geldt ook voor GLG, GHG, P5 en P95: het zijn samenvattingen van de
+SVAT-kengetallen. Het zijn geen opnieuw uit HRU-tijdreeksen berekende
+GxG's of percentielen.
+
+De bestaande HRU-indeling en haar categorische schema blijven leidend.
+Bodem79 wordt bij de officiële HRU-Bodem370 gezocht via de eenduidige
+relatie in de huidige v06-tabel. Het wordt niet van een mogelijk anders
+gebodemde representant overgenomen. LHM22 en de ANIMO-tekst komen van
+de bestaande representatieve SVAT in de huidige v06-tabel.
+
+De MODFLOW-fluxen blijven volledige celvolumes uitgedrukt per actueel
+MetaSWAP-oppervlak. Er is in deze selectie aantoonbaar precies een
+SVAT per MODFLOW-cel. Daardoor worden deze celvolumes niet dubbel
+geteld, maar het blijft een oppervlakte-equivalent en geen afleiding
+van een volledig fysisch gesloten waterbalans per SVAT of HRU.
+
+CONTROLE EN DOCUMENTATIE
+
+LEES_RESULTAAT.txt en MANIFEST_FRANK_LWKM_HRU_V07.json staan naast de
+vier tabellen. De map controle bevat de voor/na-volumes van gewijzigde
+SVATs, de FLF/RIV1-tegenboeking en HRU-dekking/categorieherkomst.
+De jaarresultaten bewaren de namen en hashes van de gelezen dagbronnen.
+METHODE_EN_BRONNEN.txt legt de rekenregels en beperkingen vast.
+
+TEST_PAKKET controleert synthetische fixtures; dit is optioneel.
+Het pakket is lokaal getest. Een echte run op de NHI-server is nodig
+om de uitkomsten op jouw daadwerkelijke dagbestanden te bevestigen.

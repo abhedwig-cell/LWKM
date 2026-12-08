@@ -1,0 +1,66 @@
+{
+  "FRANK_HRU_LWKM_1991_2020_compact.csv": {
+    "rows": 10242,
+    "columns": 65,
+    "unique_ids": 10242,
+    "compact_sha256": "16b3bdf5b19e0f6024664cba2ccb1df38d0a6e23ce6a69b6fb8cff07bc3c72a3",
+    "extended_sha256_checked": true,
+    "exact_118_projection_checked": true
+  },
+  "FRANK_HRU_LWKM_FLEVOLAND_1991_2020_compact.csv": {
+    "rows": 10242,
+    "columns": 65,
+    "unique_ids": 10242,
+    "compact_sha256": "f592905e71b1c9b7725488332110b813e0b756ad229fb712c3c463089b31c4ec",
+    "extended_sha256_checked": true,
+    "exact_118_projection_checked": true
+  },
+  "FRANK_HRU_LWKM_FLEVOLAND_VERDACHT_VERVANGEN_1991_2020_compact.csv": {
+    "rows": 10242,
+    "columns": 65,
+    "unique_ids": 10242,
+    "compact_sha256": "79edd9f751178717f6c6a807a7fe264cd9aade55394e7288e8f9989255637a52",
+    "extended_sha256_checked": true,
+    "exact_118_projection_checked": true
+  },
+  "FRANK_HRU_LWKM_VERDACHT_VERVANGEN_1991_2020_compact.csv": {
+    "rows": 10242,
+    "columns": 65,
+    "unique_ids": 10242,
+    "compact_sha256": "14d7a85a8e5af82cf51e7a228cc6f3ac42db9b2f8f57c4d4b08c925316539c53",
+    "extended_sha256_checked": true,
+    "exact_118_projection_checked": true
+  },
+  "FRANK_SVAT_LWKM_1991_2020_compact.csv": {
+    "rows": 427656,
+    "columns": 65,
+    "unique_ids": 427656,
+    "compact_sha256": "6d5ec84c5518dc4205025152ce51fb6ce7860f8e0c75d950ead2bacfe1564c4c",
+    "extended_sha256_checked": false,
+    "exact_118_projection_checked": false
+  },
+  "FRANK_SVAT_LWKM_FLEVOLAND_1991_2020_compact.csv": {
+    "rows": 427656,
+    "columns": 65,
+    "unique_ids": 427656,
+    "compact_sha256": "00b68c16d1e95b84a985eafd3a22803884faffadb7eeaa7885cd61c7308e0ef3",
+    "extended_sha256_checked": false,
+    "exact_118_projection_checked": false
+  },
+  "FRANK_SVAT_LWKM_FLEVOLAND_VERDACHT_VERVANGEN_1991_2020_compact.csv": {
+    "rows": 427656,
+    "columns": 65,
+    "unique_ids": 427656,
+    "compact_sha256": "514126ffdeb7521729262134f3247863e924508c03793d54fe1cbcd7e3d5686b",
+    "extended_sha256_checked": false,
+    "exact_118_projection_checked": false
+  },
+  "FRANK_SVAT_LWKM_VERDACHT_VERVANGEN_1991_2020_compact.csv": {
+    "rows": 427656,
+    "columns": 65,
+    "unique_ids": 427656,
+    "compact_sha256": "062bac70370ea586014653f5963518eddc3cf30d518c2e375b04838315bee647",
+    "extended_sha256_checked": false,
+    "exact_118_projection_checked": false
+  }
+}

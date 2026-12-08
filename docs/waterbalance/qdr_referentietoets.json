@@ -1,0 +1,29 @@
+{
+  "geographic": {
+    "relative_abs_error": 0.002663870268970263,
+    "abs_error_m3": 270887736.0817978,
+    "net_error_m3": -149496119.71108806,
+    "reference_abs_m3": 101689537676.51427,
+    "max_abs_m": 64.78156438326205,
+    "over_1mm": 565419,
+    "complete_decades": 360
+  },
+  "mapped": {
+    "relative_abs_error": 0.00038909867879042176,
+    "abs_error_m3": 39567264.75674052,
+    "net_error_m3": 31173302.185953274,
+    "reference_abs_m3": 101689537676.51427,
+    "max_abs_m": 64.78156438326205,
+    "over_1mm": 94716,
+    "complete_decades": 360
+  },
+  "balance_implied": {
+    "relative_abs_error": 0.0010946660043866356,
+    "abs_error_m3": 111316079.8962741,
+    "net_error_m3": -1942702.8699185522,
+    "reference_abs_m3": 101689537676.51427,
+    "max_abs_m": 0.08242559075006284,
+    "over_1mm": 243981,
+    "complete_decades": 360
+  }
+}

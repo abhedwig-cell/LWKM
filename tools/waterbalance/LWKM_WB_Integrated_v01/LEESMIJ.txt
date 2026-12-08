@@ -1,0 +1,111 @@
+LWKM WB INTEGRATED V01 - 2 december 2026
+
+Pak deze map uit in de gebruikelijke LWKM_tools-directory.
+Open CMD in de map met VERWERK.cmd en voer uit: VERWERK
+Geen nieuwe software installeren. Dit pakket gebruikt de reeds in eerdere
+Frank-productie gebruikte E:\tools\deltaforge\deltaforge_4\python.exe + NumPy.
+De synthetische tests worden voor de verwerking herhaald.
+
+STANDAARDLOCATIES
+G:\Projecten\2025\Release_LHM433\modelruns\runs_LWKM
+Uitvoer: LWKM_rebuilds\WB_Integrated_v01_20261202 onder die directory.
+Bron: run_1970_1979\metaswap\area_svat.inp (statische bron, 645582 SVATs).
+IBOUND: E:\LHM_4.3.3\Data\2_Model_Input\modflow\bnd\ibound_l1.idf.
+De twee bestaande compacte v08-koppeltabellen worden automatisch gevonden
+in LWKM_tools, of uit het originele LWKM_Frank_Verdachte_SVATs_v08.zip gehaald.
+Hun SHA256 moet exact overeenkomen met de geregistreerde v08-versie.
+Alternatief: VERWERK --data "G:\pad\naar\v08\data".
+Andere opties: --area, --mask, --base en --out. Let op: WEL-manifest heeft
+absolute serverpaden en vereist de oorspronkelijke serverlocatie.
+
+FASE 1: FRANK 1991-2020 (30 jaren)
+Exacte nieuwe WEL-bron per dag uit wel_manifest.csv, 10958 dagen voor deze
+klimaatperiode. Dit is hetzelfde manifest als uit de succesvolle WEL-run.
+Alle acht bestaande Frank-tabellen worden inhoudelijk alleen voor WEL en
+het bestaande R0-diagnostiekveld bijgewerkt. Dit is geen nieuwe LHM-run.
+Voor A en B: WEL is de som van werkelijke nieuwe dagfluxen per oorspronkelijke
+cel, gedeeld door 30 jaar en 62500 m2 en maal 1000 (mm/jaar).
+Voor C/D: voor de oorspronkelijke 20934 verdachte SVATs wordt de waarde van
+de bevroren operationele donor gebruikt. Niet-verdachte SVATs houden eigen WEL.
+R0_nieuw = R0_oud + WEL_nieuw - WEL_oud, met dezelfde ruimtelijke support.
+Bij donorvariant blijft het overige volledige donorprofiel ongewijzigd.
+De HRU-kolommen WEL en R0 worden opnieuw gewogen over alle actuele target-SVAT
+oppervlakken. Controle: de oude HRU-kolommen moeten reeds reproduceerbaar zijn
+uit oude SVAT-tabellen. De bestaande HRU-populatie en selectie veranderen niet.
+De bronmanifesten van v07/v08 en de 8 originele tabelhashes worden gecontroleerd.
+Output: frank_1991_2020_WEL_v02, acht tabellen met dezelfde namen en 49 kolommen,
+plus een eigen manifest. Bestaande tabellen worden niet vervangen.
+Dit is een gerichte WEL-herberekening van de acht tabellen, niet een volledige
+herberekening van alle 49 kolommen uit modeluitvoer. MSW7 blijft ongewijzigd.
+
+FASE 2: UITGEBREIDE DIAGNOSTIEK 2010-2019 (10 jaren)
+Alle 21 MSW-variabelen x 360 decaden: 7560 rasters.
+Alle vijf nieuwe MF-variabelen en 10 aanvullende historische MF-bronrollen
+(oude GHB/QLAT, FLF, 3 DRN en 4 RIV) x 3652 dagen: 54780 rasters.
+De exacte selectie is gebaseerd op de eerder geanalyseerde broninventaris,
+zonder automatische verwisseling van oude en nieuwe GHB- of WEL-bronnen.
+Gebruik op celniveau; geen interpolatie of resampling.
+
+MSW: native balans volgens eerder gereconstrueerde broncodevergelijking:
+ reconstructed_vcr = -(decStot + Pm + Psgw + Pssw + ETact + Qrun + Qmodf
+                       + Qdr + Qdrrdi + Qspgw)
+ residual_including_vcr = vcr - reconstructed_vcr.
+MSW7 = som van de oorspronkelijke zeven termen. Beide ET-tekenhypothesen
+worden gerapporteerd. De ruwe MSW-waarden worden behouden. Voor bekende
+cumulatieve fluxen: areaalgewicht op het werkelijke SVAT-oppervlak.
+SC1 is geen flux; jaarlijkse uitvoer is alleen laatste decaderaster.
+Qsimcorrmf wordt per decade behouden, geen ongekwalificeerde jaarsom.
+
+MF: nieuwe FRF/FFF face-componenten worden via current-minus-previous
+gecombineerd volgens de eerder gehanteerde BBC09-conventie; kandidaat QLAT
+wordt onafhankelijk vergeleken met de bestaande QLAT-reeks. Geen automatische
+admission van de face- of tekenconventie. Nieuwe GHB en oude GHB afzonderlijk.
+NoData binnen geometrische package-support geldt overeenkomstig eerdere Frank-
+procedure als geen stress; oorspronkelijke dekking blijft afzonderlijk bewaard.
+Buiten rasterextent is de flux onbekend (NaN), niet nul. Niet-eindige/abnormale
+waarden buiten de NoData-sentinel worden geweigerd. BND wordt geteld en de
+niet-nul bitpatronen met RD-coordinaten worden gerapporteerd (max 1000/dag).
+BND wordt NIET als flux opgeteld.
+
+MF-available en coupled-available zijn diagnostische sommen, GEEN fysieke
+balansfouten. MODFLOW-berging, exacte coupling/recharge en eventuele overige
+pakketbijdragen zijn niet volledig beschikbaar. Ook worden historische en
+nieuwe runoutputs gecombineerd; numerieke equivalentie is niet volledig bewezen.
+RIV/DRN/FLF zijn hier ongewijzigde ruwe budgettermen, niet de latere
+Flevoland- of Frank-clippingboekhouding. De twee available-sommen verschillen
+in QLAT en GHB; beide gebruiken native nieuwe WEL. Coupled-available =
+MSW oorspronkelijke zes externe/bergingsposten * SVAT-oppervlak + MF-som.
+Geen dubbele toevoeging van Qmodf of Psgw als extra MF-term.
+
+UITVOER OP SERVER
+- diagnostic_2010_2019/spatial_index.npz: SVAT-id, oppervlak, RD X/Y,
+  MF actieve row/col (0-based), geometrie, indexmapping en geselecteerde HRU.
+- DEC_YYYYMMDD.npz: MSW per oorspronkelijke SVAT, MF per actieve laag-1-cel,
+  HRU arrays in de volgorde van hru_ids, geldige aantallen per rol en cel,
+  de MSW-balansrest en de twee mixed-run available diagnostics.
+  Arrays msw_* in originele MSW-uitvoereenheden, behalve coupled_*_m3.
+  MF-fluxen in m3 per decade (dagflux * 1 dag). HRU area_mean is raw MSW
+  eenheid; area_integral is m3 voor cumulatieve dieptefluxen. MF *_m3_complete
+  is som per unieke geselecteerde cel; *_area_weighted_cell_mm is
+  oppervlaktegewogen equivalente diepte over volle MODFLOW-cel, consistent
+  met Frank. Onvolledige HRU-sommen blijven NaN/leeg.
+- YEAR_YYYY.npz en HRU_YYYY.csv: 10 jaarlijkse aggregaties, zonder donorcorrectie.
+- reports: WEL-klimaateffect, dagelijkse MF-controles, BND, decadische en
+  jaarlijkse statistiek inclusief absolute lokale MSW-residuen.
+- Elke voltooide decade en WEL-jaar heeft een checkpoint met bestandshash en
+  pad/omvang/mtime-bronsignatuur. Dit is geen cryptografische hash per bron-IDF.
+  Hervatten met hetzelfde commando; na harde onderbreking alleen RUNNING.lock
+  verwijderen als vaststaat dat het oude proces niet meer draait. Geen bronbestanden
+  wijzigen. Onvolledige eigen checkpoints zonder receipt worden opnieuw berekend.
+
+De tweede fase kan onafhankelijk doorgaan wanneer de Frank-fase een fout geeft.
+De eerste fase publiceert de acht tabellen reeds na afronding ervan.
+Afzonderlijk herstarten indien gewenst: VERWERK --phase frank of
+VERWERK --phase diagnostics. Standaard worden beide uitgevoerd.
+De verwerking leest enkele honderden GB aan invoer. Reserveer voor de
+compressie-uitvoer minimaal circa 100 GB vrije schijfruimte; werkelijke omvang
+hangt af van de compressie. Geen grote resultaten uploaden.
+Upload uitsluitend het gegenereerde WB_integrated_report_*.zip uit de pakketmap.
+
+STATUS: lokaal geslaagde synthetische tests, nog niet met werkelijke IDFs op
+Windows uitgevoerd. Geen productie-admission totdat serverresultaten beoordeeld zijn.

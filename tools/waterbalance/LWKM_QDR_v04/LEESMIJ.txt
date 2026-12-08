@@ -1,0 +1,35 @@
+LWKM QDR v04 - 4 december 2026
+
+Pak deze map uit onder LWKM_tools en voer VERWERK uit in CMD.
+Behoud WB_Integrated_v01_20261202, QDR_v02p02_20261204 en QDR_v03_20261204.
+Uitvoer: LWKM_rebuilds\QDR_v04_20261204. Upload QDR_v04_report_*.zip.
+Deltaforge Python en NumPy worden hergebruikt. Geen installatie nodig.
+
+1. Bind alle 16 ontvangen v03-rapportbestanden met SHA256 en controleer de
+   oorspronkelijke mappingbestanden. Hergebruik v02/v03 decadecheckpoints.
+2. Kwantificeer de afwijking voor alle SVATs, LWKM en buiten LWKM, inclusief
+   alle SVATs boven 1 mm/decade en hun HRU. Geen native nulmasker.
+3. Onderzoek zes decaden op dagbasis, max. 200 grootste volumeafwijkingen
+   per decade plus extreme SVAT en controles; alle acht partitiecombinaties
+   en de vijf centrale laag-1-bronnen. Native Qdr is decadisch, dus de
+   dagelijkse diagnose bewijst geen dag-specifieke native fout.
+   Een fout in deze afzonderlijke diagnose blokkeert de historie niet.
+4. Produceer historische beschikbare-termenkandidaat 1970-2022 (1908 decaden),
+   jaarlijkse velden, 1991-2020 en 2010-2020 SVAT/HRU tabellen en afzonderlijke
+   empirische referentiekwaliteitstabellen. Vier vaste Frank-varianten blijven
+   herkenbaar; Flevoland wijzigt de native MetaSWAP-termen niet. Donorprofielen
+   gebruiken de bestaande bevroren koppeling. Geen wijziging van de 49 kolommen.
+
+De strenge v03-gate is NIET geslaagd en blijft ongewijzigd. De afzonderlijke
+historische kandidaatgate vereist volledige referentiedekking, maximaal 0,1%
+relatieve absolute volumeafwijking en geldige mappings zonder conflicten.
+1970-2009 uitsluitend laag 1; ontbrekende diepe bijdragen zijn niet bewezen nul.
+2010-2019 native Qdr; 2020-2022 partitie L1/L2 kandidaat. De 8-termenbalans
+bevat geen onbekende historische qdrrdi/qspgw/vcr. Niet gebruiken als bewijs
+van fysische balanssluiting. Kwaliteitslabels zijn geen onzekerheidsgrenzen.
+
+Reserveer ten minste 120 GB vrije ruimte. Herstart controleert bronmetadata,
+identiteit en decadechecksums. Bij afgebroken run kan RUNNING.lock blijven staan;
+verwijder die alleen wanneer het proces aantoonbaar niet meer draait.
+Geen bestaande bron of Frank-tabel wordt overschreven.
+22 lokale unit tests geslaagd; echte Windows-historie nog niet uitgevoerd.

@@ -1,0 +1,18 @@
+LWKM FRANK COMPACT v01
+
+Acht CSV's, vier varianten op SVAT- en HRU-niveau, 65 kolommen per tabel.
+De eerste 49 velden blijven exact de bestaande WEL-v02 veldwaarden.
+Er zijn 16 geselecteerde velden toegevoegd uit de gecontroleerde uitgebreide
+118-kolomstabellen: langjarige Qdr, Qmodf voor drainageboeking, acht-termenrest;
+negen referentievelden (Qdr, Qdrrdi, Qspgw, native VCR, gereconstrueerde VCR,
+residu incl. VCR, Qsim, Qsimcorrmf, SC1); en vier profiel-/target-QA-velden.
+Geen herberekening, afronding, donorwijziging of nieuwe kwalificatie.
+
+Klimaatperiode 1991-2020 en referentieperiode 2010-2019 blijven apart.
+De historische acht-termendiagnostiek is niet de native VCR. De oude twee
+Waterbalansfout-kolommen zijn gehandhaafd voor compatibiliteit en zijn geen
+bewezen fysische balansfouten. De MODFLOW-berging ontbreekt. HRU-gemiddelden
+van volledige celwaarden zijn geen totale HRU-volumes.
+
+Frank_CSV_Compact.zip is bedoeld voor lokaal gebruik, niet om geheel te
+uploaden. De oorspronkelijke 118-koloms tabellen blijven het referentieproduct.
