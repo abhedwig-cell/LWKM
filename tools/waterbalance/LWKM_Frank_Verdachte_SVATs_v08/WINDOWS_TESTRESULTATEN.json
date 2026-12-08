@@ -1,0 +1,36 @@
+{
+  "repository": "abhedwig-cell/LWKM",
+  "commit": "0ac716d0e97cd8e2f003f48a6d055975f3874447",
+  "workflow": "Frank verdachte SVATs v08 Windows",
+  "run_id": 45201442915,
+  "url": "https://github.com/abhedwig-cell/LWKM/actions/runs/45201442915",
+  "status": "completed",
+  "conclusion": "success",
+  "runner": "windows-2022",
+  "jobs": [
+    {
+      "id": 137785701550,
+      "name": "test (3.12)",
+      "status": "completed",
+      "conclusion": "success",
+      "tests_run": 53,
+      "summary": [
+        "2026-11-23T15:06:36.7364432Z Ran 53 tests in 2.010s",
+        "2026-11-23T15:06:36.7364659Z OK"
+      ]
+    },
+    {
+      "id": 137785702119,
+      "name": "test (3.8)",
+      "status": "completed",
+      "conclusion": "success",
+      "tests_run": 53,
+      "summary": [
+        "2026-11-23T15:07:17.7190967Z Ran 53 tests in 2.164s",
+        "2026-11-23T15:07:17.7191429Z OK"
+      ]
+    }
+  ],
+  "scope": "Synthetic profile, binding, aggregation, publication and restart tests; not an LHM-server run."
+}
+

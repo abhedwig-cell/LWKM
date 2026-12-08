@@ -1,0 +1,35 @@
+LWKM CSV Export v01 - 8 december 2026
+
+1. Pak de ZIP uit onder:
+   G:\Projecten\2025\Release_LHM433\modelruns\runs_LWKM\LWKM_tools
+2. Open CMD in de map met VERWERK.cmd, voer VERWERK uit.
+   Bestaande Deltaforge Python + NumPy op E:\tools\deltaforge\deltaforge_4\python.exe.
+   Geen installatie, geen oorspronkelijke IDF's, geen nieuwe hydrologie.
+3. Invoer: LWKM_rebuilds\WB_Final_v01_20261208\frank_extended,
+   de acht 118-koloms CSV's en hun oorspronkelijke manifest, plus spatial_index.npz.
+   De audit- en productiemanifesten uit de ontvangen rapporten zijn meegeleverd.
+   Alle acht bronbestanden worden voor en na verwerking op SHA256 gecontroleerd.
+   Identiteit, 118-kolomsschema, volledige unieke ID-populaties en oppervlakte
+   worden gecontroleerd; afwijkingen stoppen de procedure. De spatial-index
+   populatie, profielbronrelaties en oppervlakten worden gecontroleerd;
+   het eerdere auditrapport bevat geen afzonderlijke SHA van dit bestand.
+4. Uitvoer in een nieuwe map LWKM_rebuilds\CSV_Export_v01_<tijdstempel>.
+   Reserveer ca. 5 GB vrije schijfruimte als planningsmarge (werkelijk gebruik
+   hangt af van veldlengten en aantal verschillen); ca. 0.5-1 GB werkgeheugen.
+   Frank_CSV_Compact.zip plus map frank_compact (acht 65-koloms CSV's).
+   Analyse_Waterbalans.zip (eerste te uploaden overzicht), aanvullende
+   Analyse_Waterbalans_*.zip-bestanden, UPLOAD_INDEX.csv en EXPORT_STATUS.json.
+   Analyse-archieven worden op MAXIMAAL 80 MiB gecomprimeerde omvang getest;
+   het lokale Frank-archief is niet aan die grens gebonden.
+5. Upload eerst ALLEEN Analyse_Waterbalans.zip en eventueel EXPORT_STATUS.json.
+   De overige delen kunnen later gericht worden opgevraagd; zie upload_index.csv.
+   Frank_CSV_Compact.zip blijft lokaal op de server.
+
+Geen bestaande CSV of modelbestand wordt gewijzigd. Het doel is uitsluitend
+export, projectie, statistiek en verschillenregistratie. Bij een fout verschijnt
+EXPORT_STATUS.json met diagnose, ZIP's krijgen extensie .INCOMPLETE; herstart
+maakt een nieuwe uitvoermap. Oude resultaten worden nooit overschreven.
+
+TEST_PAKKET.cmd voert de meegeleverde synthetische tests uit, zonder echte
+serverdata. De volledige export van de echte acht bestanden is nog niet lokaal
+uitgevoerd; die staat op de server. Zie de lokale testresultaten in dit pakket.

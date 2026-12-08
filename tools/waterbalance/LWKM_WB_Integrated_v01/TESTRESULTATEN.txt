@@ -1,0 +1,16 @@
+test_calendar_and_manifests (__main__.Tests.test_calendar_and_manifests) ... ok
+test_checkpoint (__main__.Tests.test_checkpoint) ... ok
+test_complete_hru_coverage (__main__.Tests.test_complete_hru_coverage) ... ok
+test_decade (__main__.Tests.test_decade) ... ok
+test_eight_frank_tables (__main__.Tests.test_eight_frank_tables) ... Frank WEL variant A complete
+Frank WEL variant B complete
+Frank WEL variant C complete
+Frank WEL variant D complete
+ok
+test_faces_and_package_support (__main__.Tests.test_faces_and_package_support) ... ok
+test_reader_alignment (__main__.Tests.test_reader_alignment) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.529s
+
+OK

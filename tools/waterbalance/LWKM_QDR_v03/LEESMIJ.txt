@@ -1,0 +1,26 @@
+LWKM QDR v03 - 4 december 2026
+
+Pak de map uit onder LWKM_tools. Open CMD in de uitgepakte map en voer VERWERK uit.
+Gebruik de bestaande Deltaforge Python op E:\tools\deltaforge\deltaforge_4\python.exe.
+Behoud de mappen LWKM_rebuilds\QDR_v02p02_20261204 en WB_Integrated_v01_20261202.
+De procedure bindt de bestaande 360 cachebestanden aan hun checksums en het ontvangen rapport.
+De werkelijke DIS-geometrie wordt apart van IBOUND behandeld. De laag-1-koppeling wordt
+uit mod2svat.inp en nhi.dxc afgeleid; idf_svat en uitvoeroppervlakten worden gecontroleerd.
+Onbekende koppelingen worden niet vervangen door geografische aannames. Native nulwaarden
+worden niet gebruikt als correctiemasker. Alleen voor nieuwe niet-gecachete cellen worden
+originele partitiebestanden opnieuw gelezen. De oorspronkelijke bronnen blijven intact.
+
+Uitvoer: LWKM_rebuilds\QDR_v03_20261204. Upload uitsluitend QDR_v03_report_*.zip.
+De productiegate blijft 360 volledige decaden, maximaal 1 mm/cel/decade en 0,1% relatieve
+absolute volumeafwijking; geen conflicten of ongeldige referentiekoppeling.
+Bij geslaagde gate en alle zes geldige koppelingen volgt historische verwerking automatisch.
+1970-2009 blijft expliciet laag-1-only; ontbrekende diepe fluxen zijn niet bewezen nul.
+2010-2019 gebruikt native Qdr; 2020-2022 is een reconstructiekandidaat.
+1991-2020 blijft een product met gemengde bronondersteuning. Geen volledige fysische sluitingsclaim.
+VERWERK --reference-only stopt na de referentieanalyse.
+Exitcode 2 betekent geblokkeerde productie of fout; zie reports/status.json en validation.json.
+De bestaande WEL-reconstructie en Frank-tabellen worden niet gewijzigd.
+
+Lokale unit tests en echte DIS/DXC-bestanden zijn gecontroleerd. De echte mod2svat.inp,
+idf_svat.inp, para_sim.inp, uitvoeroppervlakterasters en volledige Windows-integratie zijn
+nog niet uitgevoerd in deze omgeving. Zie actual_source_tests.json en TESTRESULTATEN.txt.

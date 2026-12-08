@@ -1,0 +1,21 @@
+test_area (__main__.Test.test_area) ... ok
+test_cache (__main__.Test.test_cache) ... ok
+test_calendar (__main__.Test.test_calendar) ... ok
+test_formula (__main__.Test.test_formula) ... ok
+test_frank_eight (__main__.Test.test_frank_eight) ... Frank FRANK_SVAT_LWKM_1991_2020.csv
+Frank FRANK_HRU_LWKM_1991_2020.csv
+Frank FRANK_SVAT_LWKM_FLEVOLAND_1991_2020.csv
+Frank FRANK_HRU_LWKM_FLEVOLAND_1991_2020.csv
+Frank FRANK_SVAT_LWKM_VERDACHT_VERVANGEN_1991_2020.csv
+Frank FRANK_HRU_LWKM_VERDACHT_VERVANGEN_1991_2020.csv
+Frank FRANK_SVAT_LWKM_FLEVOLAND_VERDACHT_VERVANGEN_1991_2020.csv
+Frank FRANK_HRU_LWKM_FLEVOLAND_VERDACHT_VERVANGEN_1991_2020.csv
+ok
+test_max (__main__.Test.test_max) ... ok
+test_missing (__main__.Test.test_missing) ... ok
+test_physical (__main__.Test.test_physical) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.045s
+
+OK

@@ -1,0 +1,18 @@
+{
+  "status": "COMPLETE_EXTENDED_CANDIDATE",
+  "files": {
+    "FRANK_SVAT_LWKM_1991_2020.csv": "a0c38a129c6f5e843147fd905db4e9157e885eb20cf42be2077862aa75ce538a",
+    "FRANK_HRU_LWKM_1991_2020.csv": "0b4713e0f3a2b9a706177c98ca74c3aa982fcf6c9a43e5c31993acf0a225218b",
+    "FRANK_SVAT_LWKM_FLEVOLAND_1991_2020.csv": "8e69c04cd4d1707784c11f329935e9c28dd1aa36564b2e0f3bcd2eb5d6195b51",
+    "FRANK_HRU_LWKM_FLEVOLAND_1991_2020.csv": "b3dae3f5f9f80cafb42f694e5118f0981b8f9b903994888958a24d44a4cd4833",
+    "FRANK_SVAT_LWKM_VERDACHT_VERVANGEN_1991_2020.csv": "38dddd667dddd3dd6b591d5da8f819ca64172f6cd6833bf3a14cadd776b628bf",
+    "FRANK_HRU_LWKM_VERDACHT_VERVANGEN_1991_2020.csv": "31a37c6d6b8d03b1d53c65379d7ff434bcb912a7313e77d45dc0763ef489c9ab",
+    "FRANK_SVAT_LWKM_FLEVOLAND_VERDACHT_VERVANGEN_1991_2020.csv": "0a2b5d195bcae5ad7b510c5f5dccf99f38209f37f93e51bb5d135da20801919d",
+    "FRANK_HRU_LWKM_FLEVOLAND_VERDACHT_VERVANGEN_1991_2020.csv": "77c112fdbb143a34b5310e0ffd897094d69dca1340d5545b70a38d7708648388"
+  },
+  "original_49_columns": "WEL-v02 field values preserved; appended diagnostics only",
+  "climate_period": "1991-2020 mixed support",
+  "reference_period": "2010-2019",
+  "HRU_quality_max": "maximum member; other fields target-area weighted (m3/year_cell columns are area-weighted means of member full-cell values, not HRU total)",
+  "full_closure": false
+}

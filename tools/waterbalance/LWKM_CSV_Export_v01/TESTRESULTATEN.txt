@@ -1,0 +1,25 @@
+test_chunks (test_export_csv.ExportTests.test_chunks) ... ok
+test_end_to_end (test_export_csv.ExportTests.test_end_to_end) ... BRON OK FRANK_SVAT_LWKM_1991_2020.csv
+BRON OK FRANK_HRU_LWKM_1991_2020.csv
+BRON OK FRANK_SVAT_LWKM_FLEVOLAND_1991_2020.csv
+BRON OK FRANK_HRU_LWKM_FLEVOLAND_1991_2020.csv
+BRON OK FRANK_SVAT_LWKM_VERDACHT_VERVANGEN_1991_2020.csv
+BRON OK FRANK_HRU_LWKM_VERDACHT_VERVANGEN_1991_2020.csv
+BRON OK FRANK_SVAT_LWKM_FLEVOLAND_VERDACHT_VERVANGEN_1991_2020.csv
+BRON OK FRANK_HRU_LWKM_FLEVOLAND_VERDACHT_VERVANGEN_1991_2020.csv
+GEREED FRANK_HRU_LWKM_1991_2020.csv rows 2 changed fields vs A 0
+GEREED FRANK_HRU_LWKM_FLEVOLAND_1991_2020.csv rows 2 changed fields vs A 2
+GEREED FRANK_HRU_LWKM_VERDACHT_VERVANGEN_1991_2020.csv rows 2 changed fields vs A 1
+GEREED FRANK_HRU_LWKM_FLEVOLAND_VERDACHT_VERVANGEN_1991_2020.csv rows 2 changed fields vs A 0
+GEREED FRANK_SVAT_LWKM_1991_2020.csv rows 3 changed fields vs A 0
+GEREED FRANK_SVAT_LWKM_FLEVOLAND_1991_2020.csv rows 3 changed fields vs A 2
+GEREED FRANK_SVAT_LWKM_VERDACHT_VERVANGEN_1991_2020.csv rows 3 changed fields vs A 1
+GEREED FRANK_SVAT_LWKM_FLEVOLAND_VERDACHT_VERVANGEN_1991_2020.csv rows 3 changed fields vs A 0
+ok
+test_schema (test_export_csv.ExportTests.test_schema) ... ok
+test_statistics (test_export_csv.ExportTests.test_statistics) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.252s
+
+OK

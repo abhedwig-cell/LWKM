@@ -1,0 +1,96 @@
+LWKM WB Final v01, 8 december 2026
+Afsluitende naverwerking: kandidaatproduct, geen fysische balanskwalificatie.
+
+1. Pak de volledige ZIP uit onder LWKM_tools. Open CMD in de map met
+   VERWERK.cmd en voer VERWERK uit. De bestaande Deltaforge Python met NumPy
+   op E:\tools\deltaforge\deltaforge_4\python.exe wordt gebruikt.
+2. Behoud LWKM_rebuilds\WB_Integrated_v01_20261202 en QDR_v04_20261204,
+   de oorspronkelijke Frank v07/v08-tabellen en de bevroren koppeltabellen.
+   Geen oorspronkelijke dag-IDF wordt opnieuw gelezen. Statische AREA/IBOUND
+   worden op hash gecontroleerd. De 16 oude en WEL-gecorrigeerde tabellen
+   worden vooraf op hun ontvangen SHA256 gecontroleerd.
+3. Nieuwe output: LWKM_rebuilds\WB_Final_v01_20261208. Reserveer 20 GB
+   vrije ruimte als planningsmarge; werkelijke omvang hangt af van compressie.
+   Alleen de nieuwe map wordt beschreven. Bij onderbreking is herstart veilig
+   met dezelfde identiteit; de afgeleide verwerking wordt opnieuw uitgevoerd,
+   dus geen claim van checkpoint-hervatting. RUNNING.lock mag uitsluitend
+   worden verwijderd na controle dat geen proces meer draait.
+4. Upload uitsluitend WB_Final_report_*.zip, uit de pakketdirectory.
+
+INVOER EN CONTROLES
+- Ontvangen rapporten QDR_v04_report_20261204_220353.zip en
+  WB_integrated_report_20261202_200439_454581.zip vormen de vaste referentie.
+- QDR-v04 bronidentiteit en ontvangen rapportbestanden worden gecontroleerd.
+- 1.908 decade-NPZ's worden tegen hun bestaande receipt-SHA256 gecontroleerd;
+  de twee balansformules worden per cel gecontroleerd. Jaararrays worden uit
+  decaden opgebouwd en vergeleken met de 53 oorspronkelijke jaararrays en
+  de ontvangen jaartotalen. Volledige dekking conform v04 wordt vereist.
+- 360 aanvullende geïntegreerde NPZ's worden eveneens op hash gecontroleerd.
+  De native Qdr en de VCR-relatie worden numeriek gecontroleerd.
+- Geselecteerde SVAT's en donoren zijn de eerder vastgelegde HRU10242-populatie.
+  Geen nieuwe selectie, correctie, clustering of donorbeslissing.
+- Alle oorspronkelijke en WEL-gecorrigeerde Frank-tabellen worden gelezen;
+  de oude 49 velden blijven precies de veldwaarden uit de WEL-correctie.
+  Alleen WEL en R0 mogen verschillen ten opzichte van de vroegere v07/v08.
+  Er worden extra velden toegevoegd, geen bestaande velden overschreven.
+
+OUTPUT EN RUIMTESUPPORT
+annual/SVAT_YYYY.npz: 53 geselecteerde SVAT-jaararrays, volgorde spatial_index.npz.
+annual/HRU_YYYY.csv: 53 jaarlijkse HRU-tabellen, expliciete HRU-ID.
+hru_decades/DEC_YYYYMMDD.npz: 1.908 HRU-decades, met HRU-ID in iedere NPZ.
+decade_source_index.csv: bronpad en receipt van iedere bestaande SVAT-decade,
+  plus pad naar geïntegreerde referentie indien beschikbaar en HRU-outputhash.
+  De volledige historische SVAT-decadearrays worden NIET gedupliceerd;
+  zij blijven in QDR_v04_20261204/historical_available. Volgorde van de volledige
+  SVAT-array: WB_Integrated_v01_20261202/diagnostic_2010_2019/spatial_index.npz.
+spatial_index.npz: geselecteerde SVAT-ID, HRU, werkelijk oppervlak, x/y,
+  profielbron-SVAT voor donorvarianten.
+frank_extended/: acht 1991-2020-tabellen met originele 49 velden plus diagnostiek.
+  A/B krijgen eigen native modelhydrologie; C/D gebruiken hetzelfde bevroren
+  donorprofiel als de bestaande tabel. Flevoland is boekhouding in de oude
+  velden, geen wijziging van de nieuwe native MetaSWAP-termen.
+  Target-QA en donorprofiel-QA zijn apart. HRU's gebruiken actuele targetareas.
+  De toegevoegde m3_year_cell-velden op HRU-niveau zijn oppervlaktegewogen
+  gemiddelden van de volledige modelcelvolumes, niet HRU-volumetotalen.
+  Fysische/areaal-geintegreerde waarden zijn apart in de jaar-/decadeproducten.
+reports/: oude/nieuwe WEL en R0, oude MSW7 en nieuwe MSW8, dekking en maxima;
+  jaarstatistieken binnen en buiten LWKM; top20 per jaar en alle SVAT-jaarparen
+  met absolute acht-termenrest >100 mm, inclusief alle acht componenten;
+  controle van de oorspronkelijke referentiekwaliteit en uitvoerhashes.
+  BND-diagnostiek uit de vorige berekening wordt ongewijzigd meegenomen.
+
+EENHEDEN EN BETEKENIS
+- Historische MetaSWAP-decadetermen: m3/m2 per decade (m).
+- Historische jaarvelden _mm_year: mm/jaar; extra referentiejaarvelden _m:
+  cumulatieve m3/m2 in dat jaar; _m3: m3 over de periode in de volledige
+  MODFLOW-cel, niet per SVAT-oppervlak. Koppeling en resttermen blijven apart.
+- HRU _volume_m3_complete en _volume_m3_year_complete: integralen van de
+  betrokken SVAT-diepte over de werkelijke SVAT-oppervlakken; diagnostische
+  equivalenten waar de diepte geen zelfstandig fysisch budget is (bv. kleine
+  SVATs bij Qdr-oppervlakteregel). _sum_complete: som van unieke modelcel-
+  volumes (geen SVAT-areaalverdeling). _area_weighted_cell_mean: gewogen
+  gemiddelde modelcelwaarde, geen totaal. FFF/FRF zijn face-componenten;
+  geen fysische HRU-som van die ruwe faces, niet dubbel tellen naast QLAT.
+- Geen impliciete nul bij ontbrekende dekking; HRU-waarde is leeg/NaN wanneer
+  een vereist lid ontbreekt. Maximale kwaliteitsindicator is maximum over alle
+  leden, andere kwaliteitsindicatoren zijn oppervlaktegewogen gemiddelden.
+- SC1: ongewogen gemiddelde van 36/360 beschikbare decade-samples, geen flux
+  of tijdgewogen gemiddelde. Qsim en Qsimcorrmf: periodebijdragen;
+  Qsimcorrmf is cuwbmfct in printdb.for 1755-1757 (IMODFLOW authority).
+- Native VCR en reconstructie VCR alleen 2010-2019. Acht-termendiagnostiek
+  mist de overige historische termen Qdrrdi, Qspgw en VCR. Geen nulvulling.
+  Qdr+Qmodf is een afgeleide koppelingsterm, geen extra externe flux.
+- 1970-2009 L1_ONLY_MISSING_L2; 2010-2019 NATIVE_QDR; 2020-2022
+  PARTITION_L1_L2_CANDIDATE. Klimaatperiode combineert 19 jaren gedeeltelijke
+  laagdekking, 10 native Qdr-jaren en 1 reconstructiejaar.
+- Native Qdr/VCR uit aanvullende run, overige termen mogelijk gemengde runs.
+  Verschillen in lokale rest kunnen niet uitsluitend aan numerieke modelrest
+  worden toegeschreven. Historische Qdr strenge lokale poort blijft FAIL.
+  Historische QA (rest) en referentie-Qdr-fout zijn geen onzekerheidsintervallen.
+- MODFLOW-berging ontbreekt; gekoppelde beschikbare-termenrest is geen
+  volledige fysische waterbalans. BND blijft onbegrepen raw diagnostiek.
+
+LOKALE VERIFICATIE
+Acht synthetische tests zijn lokaal uitgevoerd, inclusief alle acht Frank-
+varianten op een kleine fixture. De echte serverbestanden zijn hier niet
+beschikbaar; de volledige Windows-productie is nog niet uitgevoerd.

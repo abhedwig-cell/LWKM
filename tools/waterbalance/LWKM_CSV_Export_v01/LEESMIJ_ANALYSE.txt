@@ -1,0 +1,51 @@
+LWKM ANALYSE-EXPORT v01
+
+Dit is een afgeleid, alleen-lezen exportproduct van de acht gecontroleerde
+118-koloms Frank-tabellen. De bestaande bronwaarden zijn NIET herberekend.
+De oorspronkelijke uitgebreide tabellen op de LHM-server blijven leidend.
+
+Upload eerst Analyse_Waterbalans.zip. Dit bevat:
+- alle 118 kolomdefinities, eenheden, perioden en ruimtelijke support;
+- statistieken van alle acht tabellen (ook ontbrekende waarden en dekking);
+- categoriefrequenties en per kolom aantallen verschillen ten opzichte van A;
+- de 42 probleem-SVATs met alle 118 velden uit alle vier varianten;
+- de eerdere audit, historische extremen en balansvergelijking;
+- de vier volledige HRU-tabellen als het archief onder de uploadgrens blijft;
+  anders staan zij in afzonderlijke Analyse_Waterbalans_HRU_*.zip-bestanden;
+- upload_index.csv met namen, omvang, SHA256 en inhoud van de andere delen.
+
+De overige delen hoeven niet meteen te worden geupload:
+- Analyse_Waterbalans_SVAT_basis_*.zip: alle 427656 basis-SVATs, 70 gekozen
+  waterbalans-/identificatievelden. CSV-fragmenten hebben elk een eigen header.
+  Samenvoegen door rijen te concatenen, niet door kolommen te combineren.
+- Analyse_Waterbalans_Koppeling_*.zip: SVAT, HRU, oppervlak, RD X/Y en
+  toegepaste profielbron voor C/D, uit het bestaande spatial_index.npz.
+- Analyse_Waterbalans_Verschillen_{SVAT,HRU}_{B,C,D}_*.zip: lange tabellen
+  met id, kolom, basis_waarde, variant_waarde; uitsluitend verschillende
+  veldstrings ten opzichte van variant A, gekoppeld op ID. Lege velden
+  behouden hun betekenis. Ook uitsluitend formatteringsverschillen kunnen
+  voorkomen. De 70-koloms basisprojectie is geen verliesloze 118-koloms kopie;
+  niet-geprojecteerde, ongewijzigde SVAT-velden zitten niet in deze export.
+
+A = basis, B = Flevoland, C = donor, D = Flevoland + donor.
+Delta-tabelniveau blijkt uit de bestandsnaam. Afwezig verschil betekent
+exact dezelfde veldstring in de oorspronkelijke 118-kolomstabellen.
+
+Statistieken: alle numerieke velden behalve ID, met ongewogen percentielen
+(p01, p05, p25, p50, p75, p95, p99) en populatiestandaardafwijking; daarnaast
+werkelijk-oppervlaktegewogen gemiddelde en gemiddelde absolute waarde.
+Lege waarden zijn niet nul; zij ontbreken in de noemer van de beschrijvende
+statistiek en de dekking wordt gerapporteerd. Categorieen, ID en gebiedscode
+krijgen geen zinloze numerieke percentielen. Categorie-frequenties bevatten
+ook lege waarden; samengestelde HRU-categorieen worden letterlijk geteld.
+
+WETENSCHAPPELIJKE GRENZEN
+De onafhankelijke tabel- en identiteitsaudit is geslaagd. Dit maakt de
+historische Qdr-reconstructie niet volledig wetenschappelijk gevalideerd.
+Strenge lokale Qdr-poort FAIL_UNCHANGED; full_closure false. De klimaatperiode
+1991-2020 combineert 19 jaar onvolledige laagdekking, 10 jaar native Qdr en
+1 reconstructiejaar. VCR en de extra referentiediagnostiek gelden alleen
+voor 2010-2019. De oude kolommen Waterbalansfout zijn diagnostische sommen,
+geen native numerieke waterbalansfouten. MODFLOW-berging ontbreekt. HRU-
+gemiddelden van volledige celvolumes zijn geen fysieke HRU-volumetotalen.
+Zie kolomdocumentatie_118.csv en BRONDEFINITIES.txt voor de betekenis per veld.
