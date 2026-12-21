@@ -3,3 +3,5 @@
 Ran 24 tests in 0.012s
 
 OK
+
+39 protocoltests (15 nieuwe kwalificatietests); baseline met originele archieven; kandidaat zonder lokale serverbronnen: BLOCKED, exitcode 2. Geen modelruns.
