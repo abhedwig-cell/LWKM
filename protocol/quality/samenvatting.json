@@ -1,0 +1,31 @@
+{
+  "hashes": {
+    "final": "c71e059767ff42c1581d8364ad17ef1a9317db7b2a00512e08291b4fcf6a2846",
+    "qdr": "572330c2790bf90aef9e2e0646f8de79ab83b36e0e28558b3159fff0c1a949a3",
+    "tables": "26485e51b1c4d0d45bf816b341843cfe68898de15c8e72d28ed20980d0646ea5"
+  },
+  "selected_svats": 427656,
+  "selected_hrus": 10242,
+  "annual_pairs": 684,
+  "annual_sites": 42,
+  "annual_hrus": 32,
+  "positive_annual_pairs": 683,
+  "negative_annual_pairs": 1,
+  "persistent_43": 10,
+  "annual_sites_with_qdr_signal": 41,
+  "annual_sites_marked_suspect": 24,
+  "annual_sites_Q_A_over1000": 8,
+  "annual_sites_Q_C_over1000": 5,
+  "recipient_count": 2,
+  "qdr_sites": 8352,
+  "qdr_hrus": 2553,
+  "qdr_pairs": 45775,
+  "qdr_suspect_sites": 1115,
+  "qdr_top10_decade_pairs": 13184,
+  "qdr_peak_date": 20100420,
+  "qdr_peak_count": 3555,
+  "qdr_relative_abs_error_LWKM": 0.0003112218675322835,
+  "qdr_reference_abs_m3_LWKM": 77537219835.15154,
+  "qdr_abs_error_m3_LWKM": 24131278.360357076,
+  "high_q_A_with_qdr_signal": 1205
+}
