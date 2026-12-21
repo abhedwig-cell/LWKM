@@ -153,3 +153,56 @@ tabellen op verplaatste locaties (gebaseerd op de originele exportfixtures), wei
 bij gewijzigde auditinhoud en bij gewijzigde auditdatabinding. De ontvangen
 rapportarchieven zijn afzonderlijk tegen de frozen handoff getoetst, zonder te doen
 alsof ze de landelijke cache- en tabelbestanden bevatten. Zie report_probe_result.json.
+
+## Kwalificatie van een volgende LHM-release (v12)
+
+Kopieer run.json en series_reference.json; leg modelbuild, runperioden, bronpaden
+en gewijzigde outputrollen vast. Gebruik een nieuwe uitvoermap. Behoud de exacte
+drie bevroren koppeltabellen. Een andere gzip-serialisatie is ook niet toegelaten
+door de historische producenten; herstel dan de oorspronkelijke bestanden.
+
+```
+python protocol/qualify_release.py baseline --out referentie_nieuw.json
+python protocol/qualify_release.py candidate --config eigen.json --series eigen_reeksen.json --scan-series --wel eigen_wel_manifest.csv --roles eigen_bronrollen.csv --evidence-root Bewijs --out kandidaat.json
+```
+
+De baseline herleest vier originele archieven met vastgelegde hashes. De
+427.656 SVATs, 10.242 HRUs en 20.934 verdachte SVATs worden gecontroleerd.
+Voor alle 10.242 HRUs komt het actuele oppervlak uit de bewaarde H-tabel
+exact overeen met de som van de actuele A-oppervlakken per frozen HRU.
+Zeven SVAT-oppervlakken verschillen van het historische oppervlak in de
+koppeltabel; samen +3.374.323 m2. Behoud beide grondslagen. De actuele A-tabel,
+niet het historische oppervlak, is de vergelijkingsbasis voor een nieuwe run.
+De oorspronkelijke landelijke AREA-invoer is niet lokaal aanwezig.
+
+De kandidaat vergelijkt de drie bevroren bestanden op bytes (bij afwijking
+ook op records), alle runlokale AREA-tabellen op geselecteerde identiteit,
+coördinaten en actuele oppervlakken, mod2svat op onderlinge bytegelijkheid,
+IBOUND op de historische hash, reeksconfiguraties op kalender en padpatronen
+en optioneel de reeksdekking, de dagelijkse WEL-selectie en de verklaringen
+voor de bronrollen. Een veranderd actueel oppervlak vraagt review, een
+verplaatste of ontbrekende geselecteerde SVAT blokkeert ongewijzigd hergebruik.
+Een andere mod2svat- of IBOUND-hash vraagt inhoudelijke beoordeling. Nooit
+op basis van deze toets automatisch herclusteren of donoren vervangen.
+
+Kopieer source_roles_candidate_template.csv naar eigen_bronrollen.csv.
+Vul per rol de grootheid, eenheid, teken, temporele en ruimtelijke grondslag
+in op basis van de nieuwe modeldocumentatie en runbestanden. Verwijs naar een
+bewijsbestand onder Bewijs met SHA256. Vergelijk met source_roles_reference.csv.
+De semantiek van Qsimcorrmf is in de referentie niet afdoende vastgesteld.
+Een overeenkomende verklaring en hash bewijzen niet de juistheid van de
+verklaring. De WEL-CSV bevat date (YYYYMMDD), source_type (NATIVE of
+RECONSTRUCTED_CANDIDATE), path. In 1970-2022 telt de oorspronkelijke manifest
+7.304 native en 12.054 gereconstrueerde kandidaatdagen; geen gelijkwaardige
+fysische kwalificatie. De historische volledige manifest gaat t/m 2025.
+
+Exitcode 2: blokkade, 3: beoordeling nodig (ook als alle structurele controles
+slagen). Nooit automatische productieacceptatie. Zonder optionele scans zijn
+de betreffende toetsen NOT_RUN; zonder bewijs geen vrijgave. De toets leest
+geen rasterwaarden of -headers, controleert niet alle statische bronnen en
+verifieert geen native WEL-prioriteit. Voor geometrie, volumebalans, teken,
+klimatologische grondslag, Qdr-verdeling, donorimpact, SWAP-bestanden en
+nieuwe productidentiteiten is aparte review nodig. Gebruik hiervoor het
+review_register_template.csv, afgeleid van de 32 ketenstappen. Vul per stap
+ook versie, bewijsbestand met hash, beoordelaar, datum en besluit in. Dit
+register vervangt de bestaande productkwalificaties niet.
