@@ -90,7 +90,7 @@ def analyse(kit, out):
         ax.bar(g.year,g.over_100mm,color=colors[support],label={'L1_ONLY_MISSING_L2':'Alleen laag 1','NATIVE_QDR':'Native Qdr','PARTITION_L1_L2_CANDIDATE':'Kandidaat laag 1+2'}[support])
     ax.set(xlabel='Jaar',ylabel='Aantal SVAT’s met |rest| > 100 mm/jaar')
     ax.axvspan(2009.5,2019.5,color='#16796f',alpha=.14)
-    ax.legend(loc='upper left',frameon=False,ncol=1)
+    ax.legend(loc='lower center',bbox_to_anchor=(0.5,1.01),frameon=False,ncol=3,fontsize=9)
     fig.tight_layout();fig.savefig(out/'jaartelling.png',dpi=180);plt.close(fig)
     fig,ax=plt.subplots(figsize=(5.4,6))
     xx=x.iloc[::20]
