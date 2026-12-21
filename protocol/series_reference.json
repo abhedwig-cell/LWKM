@@ -1,0 +1,453 @@
+{
+  "schema_version": 1,
+  "reference": "LHM 4.3.3 documented source patterns, not new release requirements",
+  "root": "LWKM_run_resultaten_totaal",
+  "source_archive_sha256": "5353ed7a1ce87ad14f83368f3364d7880f33ccc5078b088cc9f884720056e586",
+  "series": [
+    {
+      "id": "reference_bdgdecStot",
+      "frequency": "decade",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "metaswap/bdgdecStot/bdgdecStot_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / meta.csv"
+    },
+    {
+      "id": "reference_bdgETact",
+      "frequency": "decade",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "metaswap/bdgETact/bdgETact_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / meta.csv"
+    },
+    {
+      "id": "reference_bdgPm",
+      "frequency": "decade",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "metaswap/bdgPm/bdgPm_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / meta.csv"
+    },
+    {
+      "id": "reference_bdgPsgw",
+      "frequency": "decade",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "metaswap/bdgPsgw/bdgPsgw_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / meta.csv"
+    },
+    {
+      "id": "reference_bdgPssw",
+      "frequency": "decade",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "metaswap/bdgPssw/bdgPssw_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / meta.csv"
+    },
+    {
+      "id": "reference_bdgQmodf",
+      "frequency": "decade",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "metaswap/bdgQmodf/bdgqmodf_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / meta.csv"
+    },
+    {
+      "id": "reference_bdgQrun",
+      "frequency": "decade",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "metaswap/bdgQrun/bdgqrun_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / meta.csv"
+    },
+    {
+      "id": "reference_bdgqdr",
+      "frequency": "decade",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "metaswap/bdgqdr/bdgqdr_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / meta.csv"
+    },
+    {
+      "id": "reference_bdgqspgw",
+      "frequency": "decade",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "metaswap/bdgqspgw/bdgqspgw_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / meta.csv"
+    },
+    {
+      "id": "reference_msw_qdrrdi",
+      "frequency": "decade",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "metaswap/msw_qdrrdi/msw_qdrrdi_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / meta.csv"
+    },
+    {
+      "id": "reference_msw_vcr",
+      "frequency": "decade",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "metaswap/msw_vcr/msw_vcr_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / meta.csv"
+    },
+    {
+      "id": "reference_msw_qsim",
+      "frequency": "decade",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "metaswap/msw_qsim/msw_qsim_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / meta.csv"
+    },
+    {
+      "id": "reference_msw_qsimcorrmf",
+      "frequency": "decade",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "metaswap/msw_qsimcorrmf/msw_qsimcorrmf_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / meta.csv"
+    },
+    {
+      "id": "reference_msw_sc1",
+      "frequency": "decade",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "metaswap/msw_sc1/msw_sc1_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / meta.csv"
+    },
+    {
+      "id": "reference_msw_Qinf",
+      "frequency": "decade",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "metaswap/msw_Qinf/msw_qinf_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / meta.csv"
+    },
+    {
+      "id": "reference_msw_Ebs",
+      "frequency": "decade",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "metaswap/msw_Ebs/msw_Ebs_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / meta.csv"
+    },
+    {
+      "id": "reference_msw_Eic",
+      "frequency": "decade",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "metaswap/msw_Eic/msw_Eic_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / meta.csv"
+    },
+    {
+      "id": "reference_msw_Epd",
+      "frequency": "decade",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "metaswap/msw_Epd/msw_Epd_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / meta.csv"
+    },
+    {
+      "id": "reference_msw_Esp",
+      "frequency": "decade",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "metaswap/msw_Esp/msw_Esp_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / meta.csv"
+    },
+    {
+      "id": "reference_msw_Tact",
+      "frequency": "decade",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "metaswap/msw_Tact/msw_Tact_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / meta.csv"
+    },
+    {
+      "id": "reference_msw_Tpot",
+      "frequency": "decade",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "metaswap/msw_Tpot/msw_Tpot_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / meta.csv"
+    },
+    {
+      "id": "reference_bdgbnd",
+      "frequency": "daily",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "modflow/bdgbnd/bdgbnd_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / mf.csv"
+    },
+    {
+      "id": "reference_bdgdrn_sys1",
+      "frequency": "daily",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "modflow/bdgdrn/bdgdrn_sys1_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / mf.csv"
+    },
+    {
+      "id": "reference_bdgdrn_sys2",
+      "frequency": "daily",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "modflow/bdgdrn/bdgdrn_sys2_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / mf.csv"
+    },
+    {
+      "id": "reference_bdgdrn_sys3",
+      "frequency": "daily",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "modflow/bdgdrn/bdgdrn_sys3_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / mf.csv"
+    },
+    {
+      "id": "reference_bdgfff_new",
+      "frequency": "daily",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "modflow/bdgfff_2/bdgfff_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / mf.csv"
+    },
+    {
+      "id": "reference_bdgflf",
+      "frequency": "daily",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "modflow/bdgflf/bdgflf_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / mf.csv"
+    },
+    {
+      "id": "reference_bdgfrf_new",
+      "frequency": "daily",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "modflow/bdgfrf_2/bdgfrf_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / mf.csv"
+    },
+    {
+      "id": "reference_bdgghb_new",
+      "frequency": "daily",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "modflow/bdgghb_2/bdgghb_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / mf.csv"
+    },
+    {
+      "id": "reference_bdgghb_old",
+      "frequency": "daily",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "modflow/bdgghb/bdgghb_{date}_l1.idf"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / mf.csv"
+    },
+    {
+      "id": "reference_bdgqlat_old",
+      "frequency": "daily",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "modflow/bdgqlat_reconstructed/BDGQLAT_{date}.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / mf.csv"
+    },
+    {
+      "id": "reference_bdgriv_sys1",
+      "frequency": "daily",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "modflow/bdgriv/bdgriv_sys1_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / mf.csv"
+    },
+    {
+      "id": "reference_bdgriv_sys2",
+      "frequency": "daily",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "modflow/bdgriv/bdgriv_sys2_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / mf.csv"
+    },
+    {
+      "id": "reference_bdgriv_sys3",
+      "frequency": "daily",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "modflow/bdgriv/bdgriv_sys3_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / mf.csv"
+    },
+    {
+      "id": "reference_bdgriv_sys4",
+      "frequency": "daily",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "modflow/bdgriv/bdgriv_sys4_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / mf.csv"
+    },
+    {
+      "id": "reference_bdgwel_new",
+      "frequency": "daily",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "patterns": [
+        "modflow/bdgwel_2/bdgwel_{date}000000_l1.IDF"
+      ],
+      "source": "LWKM_WB_Integrated_v01.zip / mf.csv"
+    },
+    {
+      "id": "bbc_flf",
+      "frequency": "daily",
+      "start": "1970-01-01",
+      "end": "2022-12-31",
+      "patterns": [
+        "modflow/bdgflf/bdgflf_{date}000000_l1.IDF",
+        "modflow/bdgflf/bdgflf_{date}_l1.idf"
+      ],
+      "source": "LWKM_WorkE_BBC09: make_five_component_config.py; two known name forms only (rebind from actual manifest)"
+    },
+    {
+      "id": "bbc_frf",
+      "frequency": "daily",
+      "start": "1970-01-01",
+      "end": "2022-12-31",
+      "patterns": [
+        "modflow/bdgfrf/bdgfrf_{date}000000_l1.IDF",
+        "modflow/bdgfrf/bdgfrf_{date}_l1.idf"
+      ],
+      "source": "LWKM_WorkE_BBC09: make_five_component_config.py; two known name forms only (rebind from actual manifest)"
+    },
+    {
+      "id": "bbc_fff",
+      "frequency": "daily",
+      "start": "1970-01-01",
+      "end": "2022-12-31",
+      "patterns": [
+        "modflow/bdgfff/bdgfff_{date}000000_l1.IDF",
+        "modflow/bdgfff/bdgfff_{date}_l1.idf"
+      ],
+      "source": "LWKM_WorkE_BBC09: make_five_component_config.py; two known name forms only (rebind from actual manifest)"
+    },
+    {
+      "id": "bbc_ghb",
+      "frequency": "daily",
+      "start": "1970-01-01",
+      "end": "2022-12-31",
+      "patterns": [
+        "modflow/bdgghb/bdgghb_{date}000000_l1.IDF",
+        "modflow/bdgghb/bdgghb_{date}_l1.idf"
+      ],
+      "source": "LWKM_WorkE_BBC09: make_five_component_config.py; two known name forms only (rebind from actual manifest)"
+    },
+    {
+      "id": "bbc_wel",
+      "frequency": "daily",
+      "start": "1970-01-01",
+      "end": "2022-12-31",
+      "patterns": [
+        "modflow/bdgwel/bdgwel_{date}000000_l1.IDF",
+        "modflow/bdgwel/bdgwel_{date}_l1.idf"
+      ],
+      "source": "LWKM_WorkE_BBC09: make_five_component_config.py; two known name forms only (rebind from actual manifest)"
+    },
+    {
+      "id": "head_daily",
+      "frequency": "daily",
+      "start": "1970-01-01",
+      "end": "2022-12-31",
+      "patterns": [
+        "modflow/head/head_{date}000000_l1.IDF"
+      ],
+      "source": "head series from Frank/GxG and face-flux producers"
+    },
+    {
+      "id": "head_gxg",
+      "frequency": "14_28",
+      "start": "1991-01-01",
+      "end": "2020-12-31",
+      "patterns": [
+        "modflow/head/head_{date}000000_l1.IDF"
+      ],
+      "source": "head series from Frank/GxG and face-flux producers"
+    },
+    {
+      "id": "head_percentiles",
+      "frequency": "decade",
+      "start": "1991-01-01",
+      "end": "2020-12-31",
+      "patterns": [
+        "modflow/head/head_{date}000000_l1.IDF"
+      ],
+      "source": "head series from Frank/GxG and face-flux producers"
+    }
+  ]
+}

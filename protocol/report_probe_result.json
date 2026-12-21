@@ -1,0 +1,78 @@
+{
+  "scope": "received report archives only, not server inventory",
+  "production_approved": false,
+  "checks": [
+    {
+      "stage": "final",
+      "status": "BLOCKED",
+      "counts": {
+        "MATCH": 8,
+        "MISMATCH": 0,
+        "MISSING": 4600,
+        "ERROR": 0
+      },
+      "matched_evidence": [
+        "qdr04/reports/status.json",
+        "qdr04/reports/historical_support.csv",
+        "qdr04/reports/affected_svats.csv",
+        "qdr04/reports/validation_by_population.json",
+        "qdr04/reports/historical_years.json",
+        "integrated/identity.json",
+        "integrated/reports/status.json",
+        "integrated/frank_1991_2020_WEL_v02/manifest.json"
+      ],
+      "mismatches": [],
+      "missing_examples": [
+        "qdr04/identity.json",
+        "integrated/frank_1991_2020_WEL_v02/FRANK_SVAT_LWKM_1991_2020.csv",
+        "integrated/frank_1991_2020_WEL_v02/FRANK_HRU_LWKM_1991_2020.csv",
+        "integrated/frank_1991_2020_WEL_v02/FRANK_SVAT_LWKM_FLEVOLAND_1991_2020.csv",
+        "integrated/frank_1991_2020_WEL_v02/FRANK_HRU_LWKM_FLEVOLAND_1991_2020.csv"
+      ]
+    },
+    {
+      "stage": "audit",
+      "status": "BLOCKED",
+      "counts": {
+        "MATCH": 2,
+        "MISMATCH": 0,
+        "MISSING": 2031,
+        "ERROR": 0
+      },
+      "matched_evidence": [
+        "final/identity.json",
+        "final/frank_extended/manifest.json"
+      ],
+      "mismatches": [],
+      "missing_examples": [
+        "final/frank_extended/FRANK_SVAT_LWKM_1991_2020.csv",
+        "final/frank_extended/FRANK_HRU_LWKM_1991_2020.csv",
+        "final/frank_extended/FRANK_SVAT_LWKM_FLEVOLAND_1991_2020.csv",
+        "final/frank_extended/FRANK_HRU_LWKM_FLEVOLAND_1991_2020.csv",
+        "final/frank_extended/FRANK_SVAT_LWKM_VERDACHT_VERVANGEN_1991_2020.csv"
+      ]
+    },
+    {
+      "stage": "export",
+      "status": "BLOCKED",
+      "counts": {
+        "MATCH": 2,
+        "MISMATCH": 0,
+        "MISSING": 12,
+        "ERROR": 0
+      },
+      "matched_evidence": [
+        "final/identity.json",
+        "final/frank_extended/manifest.json"
+      ],
+      "mismatches": [],
+      "missing_examples": [
+        "final/frank_extended/FRANK_SVAT_LWKM_1991_2020.csv",
+        "final/frank_extended/FRANK_HRU_LWKM_1991_2020.csv",
+        "final/frank_extended/FRANK_SVAT_LWKM_FLEVOLAND_1991_2020.csv",
+        "final/frank_extended/FRANK_HRU_LWKM_FLEVOLAND_1991_2020.csv",
+        "final/frank_extended/FRANK_SVAT_LWKM_VERDACHT_VERVANGEN_1991_2020.csv"
+      ]
+    }
+  ]
+}

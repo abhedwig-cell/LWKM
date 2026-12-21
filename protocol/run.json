@@ -1,0 +1,45 @@
+{
+  "release": "LHM 4.3.3",
+  "start": "1970-01-01",
+  "end": "2022-12-31",
+  "periods": [
+    "run_1970_1979",
+    "run_1980_1989",
+    "run_1990_1999",
+    "run_2000_2009",
+    "run_2010_2019",
+    "run_2020_2023"
+  ],
+  "static": [
+    "area_svat.inp",
+    "mod2svat.inp"
+  ],
+  "daily": {
+    "head": "LWKM_run_resultaten_totaal/modflow/head/head_{date}000000_l1.IDF"
+  },
+  "review_required": [
+    "FLF",
+    "FRF",
+    "FFF",
+    "GHB",
+    "WEL",
+    "RIV",
+    "DRN",
+    "MetaSWAP",
+    "MET",
+    "IBOUND",
+    "DIS"
+  ],
+  "runs_root": "G:/Projecten/2025/Release_LHM433/modelruns/runs_LWKM",
+  "results_subdir": "LWKM_run_resultaten_totaal",
+  "area_relative": "run_1970_1979/metaswap/area_svat.inp",
+  "ibound_path": "E:/LHM_4.3.3/Data/2_Model_Input/modflow/bnd/ibound_l1.idf",
+  "membership_dir": "G:/Projecten/2025/Release_LHM433/modelruns/runs_LWKM/LWKM_rebuilds/WB_Integrated_v01_20261202/frozen_v08_data",
+  "output_root": "G:/Projecten/2025/Release_LHM433/modelruns/runs_LWKM/LWKM_rebuilds/PROEF_NIEUWE_BINDING",
+  "climate_years": [
+    1991,
+    2020
+  ],
+  "expected_hrus": 10242,
+  "python": "E:/tools/deltaforge/deltaforge_4/python.exe"
+}
