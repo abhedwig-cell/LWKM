@@ -1,0 +1,668 @@
+{
+  "schema_version": 1,
+  "baseline": "LHM 4.3.3",
+  "stages": [
+    {
+      "id": "bron",
+      "depends_on": [],
+      "packages": [
+        {
+          "path": "01_Bron/LWKM_LHM_RunDef_v01.zip",
+          "sha256": "0defd381eadf1615ce0bbc31e5c6a58df5a9f31babba46ca2ad61929fc8869f5"
+        }
+      ],
+      "commands": [
+        "TEST_LHM_RUNDEFINITIE.cmd",
+        "START_LHM_RUNDEFINITIE.cmd"
+      ],
+      "product": "lhm_ini_index.csv; bronrapport.json",
+      "review": "Runidentiteit, perioden, dekking, geometrie, eenheden",
+      "portability": "paden opnieuw binden; preflight.py",
+      "external": [
+        "LHM-run-INI, logs, statische en temporele bronbestanden (server)"
+      ]
+    },
+    {
+      "id": "hru",
+      "depends_on": [
+        "bron"
+      ],
+      "packages": [],
+      "commands": [
+        "python -m tools.prepare_hru_source_plan",
+        "python -m tools.hru_source_chain",
+        "python -m tools.qualify_hru_replay",
+        "python -m tools.export_hru_interfaces"
+      ],
+      "product": "SVAT_HRU.csv.gz; SVAT_DONOR_QUALIFICATION.csv.gz; Datamodel_10242.xlsx",
+      "review": "Bestaande indeling behouden; nieuwe bronpopulatie vergelijken",
+      "portability": "Git-bronplan en bronregister; geen automatische nieuwe clustering",
+      "external": [
+        "volledige Git-werkmap; gebonden Work B-snapshots; geldige exacte HRU-interface; nieuwe generatie vanaf ruwe rasters niet gekwalificeerd"
+      ]
+    },
+    {
+      "id": "lateraal",
+      "depends_on": [
+        "bron"
+      ],
+      "packages": [
+        {
+          "path": "01_Bron/LWKM_MF_L1_FRF_FFF_hele_periode_corrected.zip",
+          "sha256": "fe4ac98969643a037f05bb2e82ec2807a4968cba784272f1e91cdd29d0507311"
+        }
+      ],
+      "commands": [
+        "Zie README.md: run_lwkm_mf_l1.ps1, -DryRun eerst; geen reconstructie als bestaand product geschikt is"
+      ],
+      "product": "bdgfrf; bdgfff",
+      "review": "Bronbetekenis face of netto; referentiedag",
+      "portability": "bestaande rasterproducten voor 4.3.3; herkwalificatie voor nieuwe uitvoer",
+      "external": [
+        "head-IDF en geleidingsrasters; bestaande FRF/FFF mogen worden hergebruikt na broncontrole"
+      ]
+    },
+    {
+      "id": "wel",
+      "depends_on": [
+        "bron"
+      ],
+      "packages": [
+        {
+          "path": "04_Balans/LWKM_WEL_reconstruct_v02.zip",
+          "sha256": "c745bac3c2cddf7158ad3df05e2c49b113a4f262e95d11c13db10cc2886f5edf"
+        },
+        {
+          "path": "04_Balans/LWKM_WEL_reconstruct_v02_patch01.zip",
+          "sha256": "cc6b0c8437dc7f58a095d9ed616b6b831155a87016b8d6f9e64001f9406e99eb"
+        }
+      ],
+      "commands": [
+        "VERWERK.cmd"
+      ],
+      "product": "bdgwel; wel_manifest.csv",
+      "review": "referentiedagen en laagweging",
+      "portability": "eigen InputRoot, ResultRoot, OutputRoot en nieuwe identiteit",
+      "external": []
+    },
+    {
+      "id": "msw",
+      "depends_on": [
+        "bron"
+      ],
+      "packages": [
+        {
+          "path": "03_Frank/LWKM_Frank_LHM_Server_v07_DRN_POSITIEF_NUL.zip",
+          "sha256": "14f7351d27866ac7a11c47529d6ea1ae85095a1e5b210866521d98f8b1b24f53"
+        }
+      ],
+      "commands": [
+        "CONTROLE_BRONNEN.cmd",
+        "START_FRANK_KLIMAAT_1991_2020.cmd"
+      ],
+      "product": "FRANK_LHM_SVAT_BASE; MSW_SOURCE_SIGNED",
+      "review": "runlokale AREA; dekking en brontekens",
+      "portability": "build_svat_base.py heeft --area, --root, --lhm-workspace, --out, --from-year, --to-year",
+      "external": []
+    },
+    {
+      "id": "mf",
+      "depends_on": [
+        "bron",
+        "lateraal",
+        "wel",
+        "msw"
+      ],
+      "packages": [
+        {
+          "path": "03_Frank/LWKM_Frank_LHM_Server_v07_DRN_POSITIEF_NUL.zip",
+          "sha256": "14f7351d27866ac7a11c47529d6ea1ae85095a1e5b210866521d98f8b1b24f53"
+        }
+      ],
+      "commands": [
+        "CONTROLE_MODFLOW_KLIMAAT.cmd",
+        "START_MODFLOW_KLIMAAT.cmd"
+      ],
+      "product": "MF_SVAT_BRUTO_16; DRN-audit",
+      "review": "GHB/FLF-autoriteit; positieve DRN naar nul met audit; volledige cel",
+      "portability": "periode/bronpaden; lokale helper bevat vaste basisaannamen",
+      "external": [
+        "FLF, GHB (bestaande LHM-producten; bronidentiteit en dekking nodig), RIV/DRN"
+      ]
+    },
+    {
+      "id": "gxg",
+      "depends_on": [
+        "bron"
+      ],
+      "packages": [
+        {
+          "path": "03_Frank/LWKM_Frank_GXG_GG_v02_14_28.zip",
+          "sha256": "ee166540008d26901bec798a6d9895efddf33dbf746158852b8a971e6b7abbbb"
+        }
+      ],
+      "commands": [
+        "CONTROLE_HEADS.cmd",
+        "START_GXG_GG_1991_2020.cmd"
+      ],
+      "product": "GHG GLG GVG GG",
+      "review": "14e/28e; m beneden maaiveld",
+      "portability": "kalender en bronpaden aanpassen",
+      "external": []
+    },
+    {
+      "id": "gwpercent",
+      "depends_on": [
+        "gxg"
+      ],
+      "packages": [
+        {
+          "path": "03_Frank/LWKM_Frank_GW5_GW95_v01.zip",
+          "sha256": "0501ddc062deb617bb3923d3f8d4c7f685e199f309948c5305b40c191bc81a3b"
+        }
+      ],
+      "commands": [
+        "CONTROLE_GW_PERCENTIELEN.cmd",
+        "START_GW_PERCENTIELEN.cmd"
+      ],
+      "product": "GxG met GW5/GW95",
+      "review": "oude percentielen zijn tussenproduct voor v06",
+      "portability": "bronpaden; finale percentielen worden opnieuw uit decaden berekend",
+      "external": []
+    },
+    {
+      "id": "aanvulling",
+      "depends_on": [
+        "msw",
+        "gxg"
+      ],
+      "packages": [
+        {
+          "path": "03_Frank/LWKM_Frank_Aanvulling_v05_LU0.zip",
+          "sha256": "a398d34c1e0d2f859a9291d37653ffc0200227dd046ef928580c2b11276c58c2"
+        }
+      ],
+      "commands": [
+        "CONTROLE_BRONNEN.cmd",
+        "START_ET_EN_BEREGENING.cmd",
+        "START_STATISCH_EN_GT.cmd"
+      ],
+      "product": "ET/irrigatie; statische GT CSV",
+      "review": "landgebruik- en bodemlookups, AREA",
+      "portability": "expliciete CLI-opties; nieuwe lookupversies toetsen",
+      "external": []
+    },
+    {
+      "id": "gebied",
+      "depends_on": [
+        "gxg"
+      ],
+      "packages": [
+        {
+          "path": "03_Frank/LWKM_Frank_Gebied_N_v01.zip",
+          "sha256": "657c0c26ec929b0acea8fc7d50eaad7e72c5f0c19c5416dda289d499b9f7d96a"
+        }
+      ],
+      "commands": [
+        "START_GEBIED_N.cmd"
+      ],
+      "product": "gebied N CSV",
+      "review": "ECHO-gebiedscode, N=1",
+      "portability": "grid/gxg/out/expect aanpassen",
+      "external": []
+    },
+    {
+      "id": "svatbasis",
+      "depends_on": [
+        "msw",
+        "mf",
+        "gwpercent",
+        "aanvulling",
+        "gebied"
+      ],
+      "packages": [
+        {
+          "path": "03_Frank/LWKM_Frank_SVAT_Basis_Ongecorrigeerd_v01.zip",
+          "sha256": "f56787cef7e0300f01cd5bb4648a6cce8c7c74d7b9b7ef14e2eeb96764670cdb"
+        }
+      ],
+      "commands": [
+        "CONTROLE_QMODF.cmd",
+        "START_QMODF.cmd",
+        "START_SVAT_BASIS.cmd"
+      ],
+      "product": "basis- en controle-CSV per SVAT",
+      "review": "acht bronrollen; unieke IDs, geen ontbrekende waarden",
+      "portability": "bronbindings en periode herzien",
+      "external": []
+    },
+    {
+      "id": "frank06",
+      "depends_on": [
+        "svatbasis"
+      ],
+      "packages": [
+        {
+          "path": "03_Frank/LWKM_Frank_Compleet_v06.zip",
+          "sha256": "c1da817c0392a13e556c19c37204259978c4ec75b702e4620e3a0d44c8efad42"
+        }
+      ],
+      "commands": [
+        "START_FRANK_VOLLEDIG.cmd"
+      ],
+      "product": "49-veldentabel; decadepercentielen",
+      "review": "1080 headbestanden, bronperiode 1991-2020",
+      "portability": "vaste klimaatperiode in launcher en percentielproducent",
+      "external": []
+    },
+    {
+      "id": "frank07",
+      "depends_on": [
+        "frank06",
+        "hru"
+      ],
+      "packages": [
+        {
+          "path": "03_Frank/LWKM_Frank_LWKM_HRU_v07_1.zip",
+          "sha256": "bccd9dcef4472070bdd6313bec01d6ae57c89bd53020f38dd5be5eb18367e7cd"
+        }
+      ],
+      "commands": [
+        "CONTROLEER_BRONNEN.cmd",
+        "START_FRANK_LWKM_HRU.cmd"
+      ],
+      "product": "basisvariant A en Flevoland B; SVAT en HRU",
+      "review": "FLF/RIV1-tegenboeking; actuele oppervlakte",
+      "portability": "nieuwe bronhashes en koppeltabellen; geen automatische overname correctie",
+      "external": []
+    },
+    {
+      "id": "frank08",
+      "depends_on": [
+        "frank07"
+      ],
+      "packages": [
+        {
+          "path": "03_Frank/LWKM_Frank_Verdachte_SVATs_v08.zip",
+          "sha256": "faf2f3e36079b7c7a32b598a8175705562af691c7c794df83791b553dbe170b7"
+        }
+      ],
+      "commands": [
+        "CONTROLEER_BRONNEN.cmd",
+        "START_FRANK_VERDACHT.cmd"
+      ],
+      "product": "variant C en D",
+      "review": "operationele donor en ontvangerareaal",
+      "portability": "bron/source/out/data; donorbesluit herbeoordelen indien gewijzigd",
+      "external": []
+    },
+    {
+      "id": "integrated",
+      "depends_on": [
+        "frank08",
+        "wel"
+      ],
+      "packages": [
+        {
+          "path": "04_Balans/LWKM_WB_Integrated_v01.zip",
+          "sha256": "5353ed7a1ce87ad14f83368f3364d7880f33ccc5078b088cc9f884720056e586"
+        }
+      ],
+      "commands": [
+        "VERWERK.cmd"
+      ],
+      "product": "WEL-tabellen en referentiediagnostiek",
+      "review": "runtime en absolute WEL-manifestpaden",
+      "portability": "--base --out --area --mask --data; identiteit en periode gebonden",
+      "external": []
+    },
+    {
+      "id": "qdr02",
+      "depends_on": [
+        "integrated"
+      ],
+      "packages": [
+        {
+          "path": "04_Balans/LWKM_QDR_v02p02.zip",
+          "sha256": "fe5af9de243de40e42a542b4669a0881329d4454c8f47fe5f6f68206ac401989"
+        }
+      ],
+      "commands": [
+        "VERWERK.cmd"
+      ],
+      "product": "partitionele laagfluxen",
+      "review": "referentiedekade",
+      "portability": "--base --out --prior --data; nieuwe bronversie",
+      "external": []
+    },
+    {
+      "id": "qdr03",
+      "depends_on": [
+        "qdr02"
+      ],
+      "packages": [
+        {
+          "path": "04_Balans/LWKM_QDR_v03.zip",
+          "sha256": "1a09db281c67e7e55a1656746a52b9e8b7cc7d2a533b0cd64e94fee946b3de65"
+        }
+      ],
+      "commands": [
+        "VERWERK.cmd"
+      ],
+      "product": "referentietoets en mapping",
+      "review": "DIS, runlokale SVAT-celmapping",
+      "portability": "--base --prior --previous-qdr --out --data; vaste referentie",
+      "external": []
+    },
+    {
+      "id": "qdr04",
+      "depends_on": [
+        "qdr03"
+      ],
+      "packages": [
+        {
+          "path": "04_Balans/LWKM_QDR_v04.zip",
+          "sha256": "88521caca99e2d688acfee4e341c09ab655b9cbee258a376f0f34f2198be44a5"
+        }
+      ],
+      "commands": [
+        "VERWERK.cmd"
+      ],
+      "product": "historical_available",
+      "review": "strenge Qdr-toets bleef negatief; beperkte dekking",
+      "portability": "--base --out --data; bronreconstructie herbeoordelen",
+      "external": []
+    },
+    {
+      "id": "final",
+      "depends_on": [
+        "qdr04"
+      ],
+      "packages": [
+        {
+          "path": "04_Balans/LWKM_WB_Final_v01.zip",
+          "sha256": "d3038f6ab062cd207537d21e20a5a83d1f66380054ca3b498f310419d0e93650"
+        }
+      ],
+      "commands": [
+        "VERWERK.cmd"
+      ],
+      "product": "annual, hru_decades, frank_extended",
+      "review": "53 jaar, 1908 decaden; 118 velden",
+      "portability": "--base --out --data; afhankelijkheden en kalender vast",
+      "external": []
+    },
+    {
+      "id": "audit",
+      "depends_on": [
+        "final"
+      ],
+      "packages": [
+        {
+          "path": "04_Balans/WB_Eindcontrole_v01.zip",
+          "sha256": "07aca5749cf504518803e906050094b5aeb09f609cc814bd0552e55fbf344595"
+        }
+      ],
+      "commands": [
+        "CONTROLEER.cmd"
+      ],
+      "product": "auditstatus",
+      "review": "identiteiten en vier tabelparen",
+      "portability": "--base; referentiehashes opnieuw binden",
+      "external": []
+    },
+    {
+      "id": "export",
+      "depends_on": [
+        "audit"
+      ],
+      "packages": [
+        {
+          "path": "04_Balans/LWKM_CSV_Export_v01.zip",
+          "sha256": "e04e877fd9f58d78cd1256149b9aec29e33dc487c48eeae47fc581114467ea08"
+        }
+      ],
+      "commands": [
+        "TEST_PAKKET.cmd",
+        "VERWERK.cmd"
+      ],
+      "product": "65-veldentabellen",
+      "review": "kolomcatalogi, hashes, ontbrekende waarden",
+      "portability": "--base; projectie toetsen",
+      "external": []
+    },
+    {
+      "id": "msw_hru",
+      "depends_on": [
+        "bron",
+        "hru"
+      ],
+      "packages": [
+        {
+          "path": "01_Bron/LWKM_MetaSWAP_HRU_Windows_x64_1.0.0.zip",
+          "sha256": "bd91cd5a0e6c1f5ba51c1bef9bbf653dc37e0d75bb5fc600ed45dbec6f271e0d"
+        }
+      ],
+      "commands": [
+        "run_metaswap_hru.cmd"
+      ],
+      "product": "negen MetaSWAP velden per HRU/decade",
+      "review": "1980 decaden 1970-2024; area; teken",
+      "portability": "LWKM_MSW_ROOT en nieuw sources.csv; koppeling",
+      "external": []
+    },
+    {
+      "id": "bbc09",
+      "depends_on": [
+        "hru",
+        "lateraal",
+        "wel"
+      ],
+      "packages": [
+        {
+          "path": "05_SWAP/LWKM_WorkE_BBC09.zip",
+          "sha256": "ddf1bac33fb4eaab2038a9f1c9c437e22f1ac8e85bae7358f2d586f0d3748668"
+        }
+      ],
+      "commands": [
+        "start_work_e.cmd"
+      ],
+      "product": "BBC09; runtime bronconfiguratie",
+      "review": "FRF/FFF face-correctie; alle vijf componenten",
+      "portability": "basis voor BBC10; bestaande receipt/configuratie behouden",
+      "external": [
+        "FLF, GHB; IBOUND; gevalideerde face-conventie"
+      ]
+    },
+    {
+      "id": "swp06",
+      "depends_on": [
+        "hru"
+      ],
+      "packages": [
+        {
+          "path": "05_SWAP/LWKM_WorkE_SWP_Server06.zip",
+          "sha256": "29fdd4524012dfec9a156a045e23e843aae6d0516127dd34711c1a43c60b24c5"
+        }
+      ],
+      "commands": [
+        "maak_swp.cmd"
+      ],
+      "product": "SWP06; membership en bronrapport",
+      "review": "bodem, landgebruik, beregend areaal en onderrand",
+      "portability": "bronconfiguratie; runlokale AREA; basis voor SWP09",
+      "external": []
+    },
+    {
+      "id": "bbc10",
+      "depends_on": [
+        "bbc09",
+        "swp06"
+      ],
+      "packages": [
+        {
+          "path": "05_SWAP/LWKM_SWP_BBC_Herafleiding_v01.zip",
+          "sha256": "48045ef7a148a3a097611a0072f73dbd9ba9c29926e3a50b06acf00383085df2"
+        }
+      ],
+      "commands": [
+        "LEID_BBC_OPNIEUW_AF.cmd"
+      ],
+      "product": "BBC10 FORMAT15",
+      "review": "dagfluxen en teken; beoordeel SWAP-interpolatie",
+      "portability": "server_config.json en bronidentiteiten; vaste periode",
+      "external": []
+    },
+    {
+      "id": "swp09",
+      "depends_on": [
+        "swp06",
+        "bbc09"
+      ],
+      "packages": [
+        {
+          "path": "05_SWAP/LWKM_SWP_Bodem204_205_Permanent_v01.zip",
+          "sha256": "27f4520c3cade371e1abd9878f8a8afbe19a11ec5ac75b8e7f38ece318881ac0"
+        }
+      ],
+      "commands": [
+        "HERLEID_SWP_BODEM205.cmd"
+      ],
+      "product": "SWP09 + CRP + CO2",
+      "review": "vier bodem205 omzettingen; lokale links",
+      "portability": "server_config.json; nieuwe bodemlookup en bronidentiteiten",
+      "external": []
+    },
+    {
+      "id": "dra",
+      "depends_on": [
+        "hru"
+      ],
+      "packages": [
+        {
+          "path": "05_SWAP/LWKM_WorkE_DRA_Server01.zip",
+          "sha256": "ab963fa6c307dd1147c9866f60b64224049d5c7280f2f0305194ca6bfaa80131"
+        }
+      ],
+      "commands": [
+        "maak_dra.cmd"
+      ],
+      "product": "DRA01",
+      "review": "zeven systemen, vaste celoppervlakte, laagindeling",
+      "portability": "server_sources_20261030.json; kalender en bodemcatalogus",
+      "external": []
+    },
+    {
+      "id": "met08_build",
+      "depends_on": [
+        "bron"
+      ],
+      "packages": [
+        {
+          "path": "05_SWAP/LWKM_MET08_Producer_Broncode_v01.zip",
+          "sha256": "3b9e5e66d87fa056818166d1ec74ab518f8f022f9054d9056a6007325a0edcf1"
+        }
+      ],
+      "commands": [
+        "BOUW_EN_TEST_MET08.cmd"
+      ],
+      "product": "MET08 producent (alternatief)",
+      "review": "build/test, vergelijk HUM en natte duur",
+      "portability": "afzonderlijke proef; geen vervanging van MET07 zonder vergelijking",
+      "external": []
+    },
+    {
+      "id": "met06",
+      "depends_on": [
+        "hru"
+      ],
+      "packages": [
+        {
+          "path": "05_SWAP/LWKM_W09_MET06_decimal_server_verified.zip",
+          "sha256": "52b8c63a6aacb8d68b3544bd99f4d9a852f1bba45286dc6348af1a57654b9207"
+        }
+      ],
+      "commands": [
+        "start_meteo.cmd"
+      ],
+      "product": "w09_met_output (MET06)",
+      "review": "Volledige productie en TTUTIL afzonderlijk verifiëren; twee-dagen-smoke gedocumenteerd",
+      "portability": "w09_met_config.ini, rastergewichten, periode. MET07 verwacht bestaande assemblagebron; verbinding afzonderlijk binden.",
+      "external": [
+        "ruwe meteorologische ASCII en HRU-gewichten"
+      ]
+    },
+    {
+      "id": "met07",
+      "depends_on": [
+        "met06",
+        "swp06",
+        "dra",
+        "bbc09"
+      ],
+      "packages": [
+        {
+          "path": "05_SWAP/LWKM_MET07_HUM_Landelijk_v01.zip",
+          "sha256": "ae055c77d0ea64dc75e8a33413e2bf52b84c7f2b55442563a6b4b5ff3da722d8"
+        }
+      ],
+      "commands": [
+        "HERSTEL_HUM_LANDELIJK.cmd"
+      ],
+      "product": "MET07",
+      "review": "vereist bestaande MET-basis en assemblagebronnen; UG-dampdruk",
+      "portability": "landelijk_config.json; bestaande MET-basis, nieuwe release eerst producer toetsen",
+      "external": [
+        "bestaande MET06-kandidaat-runmappen en ontvangstidentiteiten; afzonderlijk verbinden met de uitvoer van MET06; UG_*.asc"
+      ]
+    },
+    {
+      "id": "assemblage",
+      "depends_on": [
+        "swp09",
+        "bbc10",
+        "dra",
+        "met07"
+      ],
+      "packages": [
+        {
+          "path": "05_SWAP/LWKM_SWP09_Soil205_Assemblage_En_Proef_v01.zip",
+          "sha256": "01c199f4ae5d8efc51b47008fa9312245d5687ab1539d2e6b8533fec3593cfce"
+        }
+      ],
+      "commands": [
+        "TEST_ASSEMBLAGE.cmd",
+        "ASSEMBLEER_HRU_RUNMAPPEN.cmd"
+      ],
+      "product": "10.242 runmappen",
+      "review": "catalogus, source receipts en laagconsistentie",
+      "portability": "assembly_config.json en ontvangen manifests voor 4.3.3",
+      "external": [
+        "SWAP-model executable en vastgelegde identiteit, ontvangen bronrapporten; geen landelijke modelrun"
+      ]
+    },
+    {
+      "id": "proef",
+      "depends_on": [
+        "assemblage"
+      ],
+      "packages": [
+        {
+          "path": "05_SWAP/LWKM_SWP09_Soil205_Assemblage_En_Proef_v01.zip",
+          "sha256": "01c199f4ae5d8efc51b47008fa9312245d5687ab1539d2e6b8533fec3593cfce"
+        }
+      ],
+      "commands": [
+        "START_ASSEMBLAGE_EN_8532_PROEF.cmd",
+        "START_100_PROEFRUNS.cmd",
+        "MAAK_SWAP_TERUGRAPPORT.cmd"
+      ],
+      "product": "technische startproef",
+      "review": "modelruntime, einddatum, warnings, volumes; vastgelegde selectie",
+      "portability": "alleen proefroute; landelijke run en tuning geen onderdeel van dit protocol",
+      "external": [
+        "SWAP4.3.1; beoordeling startproef; geen afvoertuning"
+      ]
+    }
+  ]
+}
