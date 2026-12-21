@@ -1,0 +1,88 @@
+{
+  "status": "FROZEN_REFERENCE_VERIFIED",
+  "production_approved": false,
+  "svats": 427656,
+  "hrus": 10242,
+  "suspects": 20934,
+  "files": {
+    "membership": "e31dbfc767463180c36752d966b1991059b25221506b3c5a1402517f593287d9",
+    "donor": "193d53b856a0ff8b3f081a097edf9b94a0998de80eb220104d7bf005f4cd108e",
+    "schema": "5c60897eb66873a0ce9903e967189e4a749e6d70795831412613f9fffadec15d"
+  },
+  "archives": {
+    "03_Frank/LWKM_Frank_Verdachte_SVATs_v08.zip": "faf2f3e36079b7c7a32b598a8175705562af691c7c794df83791b553dbe170b7",
+    "06_Controle/LWKM_Workflow_v03.zip": "26485e51b1c4d0d45bf816b341843cfe68898de15c8e72d28ed20980d0646ea5",
+    "04_Balans/WB_integrated_report_20261202_200439_454581.zip": "239887f1de0ca2506815126e6509cafd146af366bcd13ac4c03ab6b4a821126a",
+    "04_Balans/LWKM_WB_Integrated_v01.zip": "5353ed7a1ce87ad14f83368f3364d7880f33ccc5078b088cc9f884720056e586"
+  },
+  "wel_manifest_sha256": "117c4055e6d4239b25b87029b474f04c4f39ac66236a408faa01ae5c4b31a385",
+  "wel_source_types_1970_2022": {
+    "NATIVE": 7304,
+    "RECONSTRUCTED_CANDIDATE": 12054
+  },
+  "wel_source_types_1970_2025": {
+    "NATIVE": 7304,
+    "RECONSTRUCTED_CANDIDATE": 13150
+  },
+  "actual_area_table_sha256": "79ef9e356340b278641521a8ad0fe14fce0cb082cdb4991cb7bcb43bbaba4dd8",
+  "hru_area_table_sha256": "88cbaeef32de04e843713d215b5b70cebc4aeacb65ff02c86268db5549b13f84",
+  "hru_area_exact_match_count": 10242,
+  "hru_area_max_abs_delta_m2": 0.0,
+  "hru_area_mismatch_examples": [],
+  "historical_area_m2": 25511141709.0,
+  "actual_area_m2": 25514516032.0,
+  "area_differences": [
+    {
+      "svat": 6216,
+      "hru": 8701,
+      "historic_m2": 62500.0,
+      "actual_m2": 420907.0,
+      "delta_m2": 358407.0
+    },
+    {
+      "svat": 7042,
+      "hru": 3367,
+      "historic_m2": 62500.0,
+      "actual_m2": 284887.0,
+      "delta_m2": 222387.0
+    },
+    {
+      "svat": 7317,
+      "hru": 8444,
+      "historic_m2": 62500.0,
+      "actual_m2": 2412219.0,
+      "delta_m2": 2349719.0
+    },
+    {
+      "svat": 7591,
+      "hru": 8699,
+      "historic_m2": 62500.0,
+      "actual_m2": 309713.0,
+      "delta_m2": 247213.0
+    },
+    {
+      "svat": 7592,
+      "hru": 8697,
+      "historic_m2": 62500.0,
+      "actual_m2": 258700.0,
+      "delta_m2": 196200.0
+    },
+    {
+      "svat": 74788,
+      "hru": 8347,
+      "historic_m2": 62500.0,
+      "actual_m2": 62838.0,
+      "delta_m2": 338.0
+    },
+    {
+      "svat": 118055,
+      "hru": 4630,
+      "historic_m2": 62500.0,
+      "actual_m2": 62559.0,
+      "delta_m2": 59.0
+    }
+  ],
+  "original_area_file_sha256": "352f2d0210c7a6b653f29469a90a2e4ec3ea4d216b06c33ed2bf1d8faa2192cc",
+  "original_mask_sha256": "0e7770f07e7d63a141bd5e268bd28d7aac3d28b56baab29662579113373a4b9f",
+  "scope": "Actual area from A-table; full national original AREA raster input is not locally present."
+}
