@@ -29,6 +29,21 @@ def build(profile, stage):
         return dict(check=args+['--check-only'], command=args,
                     expected_output=str(target),
                     caveat='Internal RIV support in this producer is bound to 1991-2020; verify for new periods.')
+    if stage == 'mf':
+        args = [python,'build_modflow_svat.py','--root',str(results / 'modflow'),
+                '--area',str(area),'--mask',profile['ibound_path'],'--out',str(target),
+                '--from-year',str(first),'--to-year',str(last),
+                '--join-metaswap',str(output / 'msw' / f'FRANK_LHM_SVAT_BASE_{first}_{last}.csv')]
+        return dict(check=args+['--check-only'],command=args,expected_output=str(target),
+                    caveat='Check exact MSW predecessor and internal source/dates before execution.')
+    if stage in ('qdr02','qdr03'):
+        script = 'qdr.py' if stage == 'qdr02' else 'mapping_v03.py'
+        args = [python,script,'--base',str(root),'--prior',str(output/'integrated'),
+                '--out',str(target),'--data',profile['membership_dir']]
+        if stage == 'qdr03':
+            args += ['--previous-qdr',str(output/'qdr02')]
+        return dict(command=args,expected_output=str(target),
+                    caveat='Original reference periods and data identity gates remain.')
     if stage == 'dra':
         args = [python,'-u','-m','tools.server.produce_dra_from_nhi','--output',str(target),
                 '--start',start.isoformat(),'--end',end.isoformat(),
@@ -46,7 +61,7 @@ def build(profile, stage):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config',type=Path,required=True)
-    parser.add_argument('--stage',choices=['msw','dra','integrated'],required=True)
+    parser.add_argument('--stage',choices=['msw','mf','dra','integrated','qdr02','qdr03'],required=True)
     args = parser.parse_args()
     print(json.dumps(build(json.loads(args.config.read_text('utf-8')), args.stage),
                      ensure_ascii=False,indent=2))
