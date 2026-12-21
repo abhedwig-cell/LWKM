@@ -57,6 +57,8 @@ class WorkflowTests(unittest.TestCase):
         self.assertNotIn('--check-only',out['command'])
         self.assertIn('10242',build(profile,'dra')['command'])
         self.assertIn(profile['ibound_path'],build(profile,'integrated')['command'])
+        self.assertIn(str(Path(profile['output_root'])/'msw'/'FRANK_LHM_SVAT_BASE_1991_2020.csv'),build(profile,'mf')['command'])
+        self.assertIn(str(Path(profile['output_root'])/'qdr02'),build(profile,'qdr03')['command'])
         profile['climate_years']=[1969,2020]
         with self.assertRaises(ValueError):build(profile,'msw')
 
@@ -68,3 +70,5 @@ class WorkflowTests(unittest.TestCase):
         self.assertFalse(out['same_release_label'])
         self.assertFalse(out['production_approved'])
         self.assertEqual(out['source_check'],'NOT_RUN')
+        self.assertEqual(out['source_series_check'],'NOT_RUN')
+        self.assertEqual(out['handoff_issues'],{})
