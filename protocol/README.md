@@ -61,3 +61,95 @@ De wetenschappelijke kruisanalyse kan onafhankelijk van de modelserver worden he
 python 06_Controle/kwaliteit/analyse.py --out NieuweAnalyse
 ```
 De drie originele archieven met bronhashes, jaarlijkse rapportage, Qdr-referentie en geselecteerde SVAT-tabellen vormen de invoer. De scriptcontroles verifiëren de tellingen, kalender, koppelsleutels, oppervlakken en coördinaten. De uitkomst is diagnostisch, geen nieuwe hydrologische berekening en geen fysische sluiting.
+
+## Configureerbare overdracht met behoud van de referentie (v11)
+
+De oorspronkelijke pakketten en hun historische hashes blijven de reproductieautoriteit.
+Voor vier producenten is daarnaast een padgebonden variant beschikbaar. Deze wijzigt
+uitsluitend de parser, de bron- en uitvoerpadbinding en (bij export) de controle van
+de werkelijk aangewezen eindcontrolerapportage. QDR04 en Final schrijven door de gewijzigde
+broncode een nieuwe productidentiteit. De oude opvolgers accepteren die identiteit
+dus niet automatisch. Verander de bevroren verwachte identiteiten niet bij wijze van
+routine: een nieuwe referentie vereist inhoudelijke kwalificatie en nieuwe bewijsstukken.
+
+```
+python protocol/release.py --config eigen.json --target export --path-bound --out NieuwePakketmap
+```
+
+De map NieuwePakketmap bevat de oorspronkelijke pakketten en afzonderlijk
+`path_bound/qdr04`, `path_bound/final`, `path_bound/audit` en `path_bound/export`.
+De nieuwe release_plan.json bevat opdrachtargumenten, werkmappen en de oude en nieuwe
+bronhashes. De gewone starters zijn NIET aangepast; gebruik voor deze varianten
+de expliciete command-lijst in het plan. Pakketvoorbereiding is geen uitvoering.
+
+De optionele sleutel `handoff_inputs` in eigen.json bindt eerder geproduceerde,
+gekwalificeerde mappen. Toegestane sleutels zijn integrated, qdr02, qdr03, qdr04,
+final en audit. Zonder override wordt output_root/stage verwacht. Gebruik voor
+exact hergebruik bij voorkeur de originele, nog aanwezige productie-uitvoer.
+Bijvoorbeeld (controleer de daadwerkelijke serverpaden):
+
+```json
+"handoff_inputs": {
+  "integrated": "G:/.../LWKM_rebuilds/WB_Integrated_v01_20261202",
+  "qdr02": "G:/.../LWKM_rebuilds/QDR_v02p02_20261204",
+  "qdr03": "G:/.../LWKM_rebuilds/QDR_v03_20261204",
+  "qdr04": "G:/.../LWKM_rebuilds/QDR_v04_20261204",
+  "final": "G:/.../LWKM_rebuilds/WB_Final_v01_20261208"
+}
+```
+
+Vóór uitvoering van een overgedragen stap:
+```
+python protocol/handoff.py --config eigen.json --stage final --variants NieuwePakketmap/path_bound > overdracht_final.json
+```
+Dezelfde controle is beschikbaar voor qdr04, audit en export. Exitcode 2 betekent
+afwijkende/onvolledige overdracht. Een match controleert de aangewezen referentierapporten
+en aanwezigheid van de benodigde caches en tabellen; geen hashcontrole op alle grote
+caches of hydrologische validatie. De oorspronkelijke producent controleert die
+als onderdeel van de werkelijke verwerking. Het blijft een bevroren referentietoets.
+Een nieuwe uitvoeridentiteit mag pas worden toegelaten na afzonderlijk vastgelegde
+kwalificatie, niet door automatische actualisering van de verwachte hashes.
+
+De auditvariant kan de drie vastgelegde koppeltabellen expliciet uit membership_dir
+lezen. De exportvariant vereist bij de centrale argumentbinding een controlemap
+met status.json, table_checks.json en impact_42.csv, en vergelijkt die inhoudelijk
+met de bevroren audit. De uitvoer van de padgebonden eindcontrole van exact dezelfde
+Final-productie kan zo expliciet worden doorgegeven. De 118/65-kolomprojectie en
+donor- en HRU-controles zijn onveranderd.
+
+### SWAP-assemblage
+
+Maak een afzonderlijke assembly-specificatie met source_directories (swp, bbc, dra,
+met), receipts (swp09, swp_old_bbc, met07; ieder file en sha256), output_directory
+en report_directory. Geef de werkelijke absolute Windows-paden op; de BBC-, SWP-
+en MET-paden moeten exact overeenkomen met de bronpaden in de respectieve receipts.
+De bestaande frozen hashes voor BBC10 en MET07 blijven verplicht. Gebruik de
+oorspronkelijke assembly_config.json uit het uitgepakte assemblagepakket als template:
+
+```
+python protocol/assembly_binding.py --template <oorspronkelijke-config.json> --spec <eigen-spec.json> --out <nieuwe-config.json>
+python assemble_received_hrus.py --config <nieuwe-config.json> --hrus <gekozen-proef-HRU>
+```
+
+De tweede opdracht is een daadwerkelijke, afzonderlijk te plannen assemblage, geen
+SWAP-modelrun. Voor de bevroren kandidaat blijft de ontvangende software de drie
+receipts en de individuele assets toetsen; er is geen vierde ontvangstbewijs voor
+DRA toegevoegd aan deze specifieke assembler. De configgenerator voert zelf geen
+receipt- of HRU-bestandscontrole uit. Gebruik niet automatisch de landelijke
+variant. Een volgende LHM-release en nieuwe BBC/MET-receipts vragen vrijgave van
+de aangepaste assemblage.
+
+### Testen zonder server
+
+```
+python -B -m unittest discover -s protocol -p "test_*.py"
+python protocol/verify_variants.py --out variant_test_nieuw.txt
+python protocol/report_probe.py --out reportprobe_nieuw.json
+```
+
+24 protocoltests, de 34 oorspronkelijke pakketsuitegevallen, vier CLI-helpcontroles,
+een afzonderlijk drietal fixture-SVATs/twee HRUs met alle acht uitgebreide/compacte
+tabellen op verplaatste locaties (gebaseerd op de originele exportfixtures), weigering
+bij gewijzigde auditinhoud en bij gewijzigde auditdatabinding. De ontvangen
+rapportarchieven zijn afzonderlijk tegen de frozen handoff getoetst, zonder te doen
+alsof ze de landelijke cache- en tabelbestanden bevatten. Zie report_probe_result.json.
