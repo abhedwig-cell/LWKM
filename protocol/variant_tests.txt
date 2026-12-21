@@ -1,0 +1,119 @@
+qdr04 exact original member comparison PASS
+usage: production_v04.py [-h] --base BASE --out OUT --data DATA --prior PRIOR
+                         --previous-qdr PREVIOUS_QDR --mapping MAPPING
+
+Historical available-support candidate and independent local exception audit.
+
+options:
+  -h, --help            show this help message and exit
+  --base BASE
+  --out OUT
+  --data DATA
+  --prior PRIOR
+  --previous-qdr PREVIOUS_QDR
+  --mapping MAPPING
+
+qdr04 implicit legacy arguments refused PASS
+......................
+----------------------------------------------------------------------
+Ran 22 tests in 3.150s
+
+OK
+
+final exact original member comparison PASS
+usage: final.py [-h] --base BASE --out OUT --data DATA --prior PRIOR --qdr QDR
+
+options:
+  -h, --help     show this help message and exit
+  --base BASE
+  --out OUT
+  --data DATA
+  --prior PRIOR
+  --qdr QDR
+
+final implicit legacy arguments refused PASS
+Frank FRANK_SVAT_LWKM_1991_2020.csv
+Frank FRANK_HRU_LWKM_1991_2020.csv
+Frank FRANK_SVAT_LWKM_FLEVOLAND_1991_2020.csv
+Frank FRANK_HRU_LWKM_FLEVOLAND_1991_2020.csv
+Frank FRANK_SVAT_LWKM_VERDACHT_VERVANGEN_1991_2020.csv
+Frank FRANK_HRU_LWKM_VERDACHT_VERVANGEN_1991_2020.csv
+Frank FRANK_SVAT_LWKM_FLEVOLAND_VERDACHT_VERVANGEN_1991_2020.csv
+Frank FRANK_HRU_LWKM_FLEVOLAND_VERDACHT_VERVANGEN_1991_2020.csv
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.078s
+
+OK
+
+audit exact original member comparison PASS
+usage: audit.py [-h] --base BASE --final FINAL --prior PRIOR --data DATA --out
+                OUT
+
+options:
+  -h, --help     show this help message and exit
+  --base BASE
+  --final FINAL
+  --prior PRIOR
+  --data DATA
+  --out OUT
+
+audit implicit legacy arguments refused PASS
+export exact original member comparison PASS
+usage: export_csv.py [-h] --base BASE --final FINAL --audit-dir AUDIT_DIR
+                     --out OUT
+
+options:
+  -h, --help            show this help message and exit
+  --base BASE
+  --final FINAL
+  --audit-dir AUDIT_DIR
+  --out OUT
+
+export implicit legacy arguments refused PASS
+BRON OK FRANK_SVAT_LWKM_1991_2020.csv
+BRON OK FRANK_HRU_LWKM_1991_2020.csv
+BRON OK FRANK_SVAT_LWKM_FLEVOLAND_1991_2020.csv
+BRON OK FRANK_HRU_LWKM_FLEVOLAND_1991_2020.csv
+BRON OK FRANK_SVAT_LWKM_VERDACHT_VERVANGEN_1991_2020.csv
+BRON OK FRANK_HRU_LWKM_VERDACHT_VERVANGEN_1991_2020.csv
+BRON OK FRANK_SVAT_LWKM_FLEVOLAND_VERDACHT_VERVANGEN_1991_2020.csv
+BRON OK FRANK_HRU_LWKM_FLEVOLAND_VERDACHT_VERVANGEN_1991_2020.csv
+GEREED FRANK_HRU_LWKM_1991_2020.csv rows 2 changed fields vs A 0
+GEREED FRANK_HRU_LWKM_FLEVOLAND_1991_2020.csv rows 2 changed fields vs A 2
+GEREED FRANK_HRU_LWKM_VERDACHT_VERVANGEN_1991_2020.csv rows 2 changed fields vs A 1
+GEREED FRANK_HRU_LWKM_FLEVOLAND_VERDACHT_VERVANGEN_1991_2020.csv rows 2 changed fields vs A 0
+GEREED FRANK_SVAT_LWKM_1991_2020.csv rows 3 changed fields vs A 0
+GEREED FRANK_SVAT_LWKM_FLEVOLAND_1991_2020.csv rows 3 changed fields vs A 2
+GEREED FRANK_SVAT_LWKM_VERDACHT_VERVANGEN_1991_2020.csv rows 3 changed fields vs A 1
+GEREED FRANK_SVAT_LWKM_FLEVOLAND_VERDACHT_VERVANGEN_1991_2020.csv rows 3 changed fields vs A 0
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.293s
+
+OK
+
+Relocated export fixture with live audit and negative test
+BRON OK FRANK_SVAT_LWKM_1991_2020.csv
+BRON OK FRANK_HRU_LWKM_1991_2020.csv
+BRON OK FRANK_SVAT_LWKM_FLEVOLAND_1991_2020.csv
+BRON OK FRANK_HRU_LWKM_FLEVOLAND_1991_2020.csv
+BRON OK FRANK_SVAT_LWKM_VERDACHT_VERVANGEN_1991_2020.csv
+BRON OK FRANK_HRU_LWKM_VERDACHT_VERVANGEN_1991_2020.csv
+BRON OK FRANK_SVAT_LWKM_FLEVOLAND_VERDACHT_VERVANGEN_1991_2020.csv
+BRON OK FRANK_HRU_LWKM_FLEVOLAND_VERDACHT_VERVANGEN_1991_2020.csv
+GEREED FRANK_HRU_LWKM_1991_2020.csv rows 2 changed fields vs A 0
+GEREED FRANK_HRU_LWKM_FLEVOLAND_1991_2020.csv rows 2 changed fields vs A 2
+GEREED FRANK_HRU_LWKM_VERDACHT_VERVANGEN_1991_2020.csv rows 2 changed fields vs A 1
+GEREED FRANK_HRU_LWKM_FLEVOLAND_VERDACHT_VERVANGEN_1991_2020.csv rows 2 changed fields vs A 0
+GEREED FRANK_SVAT_LWKM_1991_2020.csv rows 3 changed fields vs A 0
+GEREED FRANK_SVAT_LWKM_FLEVOLAND_1991_2020.csv rows 3 changed fields vs A 2
+GEREED FRANK_SVAT_LWKM_VERDACHT_VERVANGEN_1991_2020.csv rows 3 changed fields vs A 1
+GEREED FRANK_SVAT_LWKM_FLEVOLAND_VERDACHT_VERVANGEN_1991_2020.csv rows 3 changed fields vs A 0
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.319s
+
+OK
+
+Explicit audit asset path and hash rejection PASS
